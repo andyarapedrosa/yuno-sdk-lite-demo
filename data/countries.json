@@ -1,0 +1,158 @@
+{
+  "_comment": "Country presets used to instantiate per-phone variants. Skill picks 3 (or N) countries, looks them up here for defaults, then lets user override.",
+  "_3ds_variants": {
+    "ISSUER_3DS": "White bank screen + OTP 6-digit. Card-issuer 3DS challenge (e.g., BBVA, Banco do Brasil).",
+    "UPI_PIN": "Dark UPI PIN pad with merchant amount card (India).",
+    "SCA_PSD2": "PSD2 SCA — 2-step flow header + bank-colored card (e.g., Santander red).",
+    "REDIRECT_OTP": "Issuer redirect with OTP — generic LATAM pattern."
+  },
+  "countries": {
+    "MX": {
+      "name": "México",
+      "flag": "🇲🇽",
+      "language_default": "es",
+      "currency": "MXN",
+      "amount_example_cents": 44800,
+      "amount_display": "MXN 448.00",
+      "default_methods": ["APPLE_PAY","CARD","CLICK_TO_PAY","APLAZO","PAYPAL"],
+      "challenge_variant": "ISSUER_3DS",
+      "issuer": { "name": "BBVA", "color": "#004990" },
+      "feature_bullets_focus": [
+        "Control desde el Dashboard",
+        "Métodos localizados automáticamente",
+        "Cero datos sensibles en el servidor",
+        "PCI DSS Nivel 1",
+        "100% personalizable",
+        "3DS y MSI gestionados por Yuno"
+      ]
+    },
+    "IN": {
+      "name": "India",
+      "flag": "🇮🇳",
+      "language_default": "en",
+      "currency": "INR",
+      "amount_example_cents": 89900,
+      "amount_display": "₹899.00",
+      "default_methods": ["GOOGLE_PAY","UPI","NET_BANKING","PAYTM","CARD"],
+      "challenge_variant": "UPI_PIN",
+      "issuer": { "name": "UPI", "color": "#FF6B00" },
+      "feature_bullets_focus": [
+        "UPI y Net Banking",
+        "RuPay",
+        "Un solo SDK, múltiples países"
+      ]
+    },
+    "ES": {
+      "name": "España",
+      "flag": "🇪🇸",
+      "language_default": "es",
+      "currency": "EUR",
+      "amount_example_cents": 4250,
+      "amount_display": "€42.50",
+      "default_methods": ["APPLE_PAY","BIZUM","SEPA_DIRECT_DEBIT","KLARNA","SEQURA","PAYPAL","CARD"],
+      "challenge_variant": "SCA_PSD2",
+      "issuer": { "name": "Santander", "color": "#EC0000" },
+      "feature_bullets_focus": [
+        "PSD2 · SCA automática",
+        "Bizum y SEPA",
+        "BNPL local"
+      ]
+    },
+    "BR": {
+      "name": "Brasil",
+      "flag": "🇧🇷",
+      "language_default": "pt",
+      "currency": "BRL",
+      "amount_example_cents": 5990,
+      "amount_display": "R$ 59,90",
+      "default_methods": ["GOOGLE_PAY","PIX","CARD","MERCADO_PAGO","BOLETO","PAYPAL"],
+      "challenge_variant": "ISSUER_3DS",
+      "issuer": { "name": "Itaú", "color": "#EC7000" },
+      "feature_bullets_focus": [
+        "PIX instantâneo",
+        "Boleto e cartão local",
+        "Um só SDK, múltiplos métodos"
+      ]
+    },
+    "CO": {
+      "name": "Colombia",
+      "flag": "🇨🇴",
+      "language_default": "es",
+      "currency": "COP",
+      "amount_example_cents": 8500000,
+      "amount_display": "COP 85.000",
+      "default_methods": ["CARD","PSE","NEQUI","MERCADO_PAGO","PAYPAL"],
+      "challenge_variant": "REDIRECT_OTP",
+      "issuer": { "name": "Bancolombia", "color": "#FFE000" },
+      "feature_bullets_focus": [
+        "PSE y wallets locales",
+        "Bancolombia + Nequi",
+        "Métodos LATAM nativos"
+      ]
+    },
+    "AR": {
+      "name": "Argentina",
+      "flag": "🇦🇷",
+      "language_default": "es",
+      "currency": "ARS",
+      "amount_example_cents": 1500000,
+      "amount_display": "ARS 15.000",
+      "default_methods": ["CARD","MERCADO_PAGO","PAYPAL"],
+      "challenge_variant": "ISSUER_3DS",
+      "issuer": { "name": "Galicia", "color": "#FF6900" },
+      "feature_bullets_focus": [
+        "Mercado Pago dominante",
+        "Cuotas sin interés (CFT 0%)",
+        "Procesadores locales"
+      ]
+    },
+    "PE": {
+      "name": "Perú",
+      "flag": "🇵🇪",
+      "language_default": "es",
+      "currency": "PEN",
+      "amount_example_cents": 13900,
+      "amount_display": "S/ 139.00",
+      "default_methods": ["CARD","MERCADO_PAGO","PAYPAL"],
+      "challenge_variant": "ISSUER_3DS",
+      "issuer": { "name": "BCP", "color": "#002B7F" },
+      "feature_bullets_focus": [
+        "Yape y Plin",
+        "Tarjeta + wallets",
+        "Métodos locales del país"
+      ]
+    },
+    "UY": {
+      "name": "Uruguay",
+      "flag": "🇺🇾",
+      "language_default": "es",
+      "currency": "UYU",
+      "amount_example_cents": 2150000,
+      "amount_display": "UYU 21.500",
+      "default_methods": ["CARD","MERCADO_PAGO","ABITAB","PAYPAL"],
+      "challenge_variant": "ISSUER_3DS",
+      "issuer": { "name": "Itaú UY", "color": "#EC7000" },
+      "feature_bullets_focus": [
+        "OCA y Líder",
+        "Mercado Pago + Abitab",
+        "Procesadores locales"
+      ]
+    },
+    "US": {
+      "name": "United States",
+      "flag": "🇺🇸",
+      "language_default": "en",
+      "currency": "USD",
+      "amount_example_cents": 2999,
+      "amount_display": "$29.99",
+      "default_methods": ["APPLE_PAY","GOOGLE_PAY","CARD","CLICK_TO_PAY","PAYPAL"],
+      "challenge_variant": "ISSUER_3DS",
+      "issuer": { "name": "Chase", "color": "#117ACA" },
+      "feature_bullets_focus": [
+        "Apple Pay & Google Pay native",
+        "Click to Pay (EMVCo)",
+        "PCI scope reduction"
+      ]
+    }
+  }
+}

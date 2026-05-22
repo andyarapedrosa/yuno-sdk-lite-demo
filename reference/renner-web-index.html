@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lojas Renner × Yuno SDK Lite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand-red: #E2001A;
+    --brand-red-dark: #B8001F;
+    --black: #000000;
+    --dark-gray: #3A3A3A;
+    --gray-bg: #E8E8E8;
+    --lighter-gray: #F5F5F5;
+    --field-line: #000000;
+    --struck: #999999;
+    --text: #1A1A1A;
+    --text-soft: #666666;
+    --white: #FFFFFF;
+    --info-blue-bg: #E8F4FD;
+    --info-blue: #2196F3;
+    --link-red: #E2001A;
+    --divider: #E5E5E5;
+  }
+
+  html, body {
+    background: #F7F7F7;
+    color: var(--text);
+    font-family: 'Asap', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  img, svg { max-width: 100%; }
+
+  /* ============================================================ */
+  /* RENNER GLOBAL HEADER (matches screenshots 4-5)                */
+  /* ============================================================ */
+
+  .top-promo {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .brand-tabs {
+    background: var(--lighter-gray);
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    padding: 0 24px;
+  }
+  .brand-tab {
+    padding: 10px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #999;
+    display: flex; align-items: center; gap: 6px;
+    background: var(--lighter-gray);
+    border-right: 1px solid var(--divider);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    cursor: pointer;
+  }
+  .brand-tab.active {
+    background: var(--white);
+    color: var(--brand-red);
+    border-top: 2px solid var(--brand-red);
+    margin-top: -1px;
+  }
+  .brand-tab .bt-r { color: var(--brand-red); font-weight: 900; font-size: 16px; }
+
+  .utility-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 9px 24px;
+    font-size: 12px;
+    color: #444;
+  }
+  .util-link {
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer;
+  }
+  .util-link svg { opacity: .7; }
+  .util-link.wa { color: #25D366; font-weight: 600; }
+
+  .main-header {
+    background: var(--white);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .mh-logo img { height: 38px; display: block; }
+  .mh-search {
+    flex: 1;
+    display: flex; align-items: center;
+    background: var(--lighter-gray);
+    border-radius: 24px;
+    padding: 10px 18px;
+    gap: 10px;
+  }
+  .mh-search svg { opacity: .5; flex-shrink: 0; }
+  .mh-search input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+  }
+  .mh-search input::placeholder { color: #999; }
+  .mh-actions {
+    display: flex; align-items: center; gap: 22px;
+    flex-shrink: 0;
+  }
+  .mh-login {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mh-icon { color: var(--text); cursor: pointer; }
+  .mh-bag {
+    color: var(--brand-red);
+    position: relative;
+  }
+  .mh-bag-count {
+    position: absolute;
+    top: -6px; right: -8px;
+    background: var(--brand-red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .category-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    justify-content: center;
+    padding: 14px 32px;
+    gap: 26px;
+  }
+  .cat-link {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .cat-link:hover { color: var(--brand-red); }
+
+  .coupon-strip {
+    background: var(--lighter-gray);
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 32px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .coupon-strip strong { font-weight: 700; }
+  .coupon-strip a { color: var(--text); text-decoration: underline; }
+  .coupon-chip {
+    border: 1.5px dashed #666;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer;
+  }
+
+  /* ============================================================ */
+  /* DEMO INTRO + COUNTRY TABS                                    */
+  /* ============================================================ */
+
+  .demo-intro {
+    max-width: 1200px;
+    margin: 40px auto 28px;
+    padding: 0 32px;
+    text-align: center;
+  }
+  .demo-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(226,0,26,.08);
+    border: 1px solid rgba(226,0,26,.2);
+    color: var(--brand-red);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .demo-title {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -.4px;
+    margin-bottom: 10px;
+  }
+  .demo-title em { font-style: normal; color: var(--brand-red); }
+  .demo-sub {
+    font-size: 14px;
+    color: var(--text-soft);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  .country-tabs {
+    max-width: 1200px;
+    margin: 28px auto 0;
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    justify-content: center;
+  }
+  .ct-tab {
+    background: transparent;
+    border: 1.5px solid var(--divider);
+    border-right: none;
+    padding: 12px 26px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all .15s;
+    display: flex; align-items: center; gap: 8px;
+    letter-spacing: .3px;
+  }
+  .ct-tab:last-child { border-right: 1.5px solid var(--divider); }
+  .ct-tab:hover { background: var(--lighter-gray); }
+  .ct-tab.active {
+    background: var(--text);
+    color: white;
+    border-color: var(--text);
+  }
+  .ct-tab span.flag { font-size: 18px; }
+
+  /* ============================================================ */
+  /* CHECKOUT VIEWPORT (Renner styling)                           */
+  /* ============================================================ */
+
+  .checkout-wrap {
+    max-width: 1280px;
+    margin: 24px auto 60px;
+    padding: 0 24px;
+    width: 100%;
+  }
+  .checkout-frame {
+    background: var(--white);
+    border: 1px solid var(--divider);
+    box-shadow: 0 4px 24px rgba(0,0,0,.04);
+    overflow: hidden;
+    width: 100%;
+  }
+  .checkout-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    width: 100%;
+  }
+
+  .co-main { padding: 24px 24px 32px; min-height: 720px; min-width: 0; }
+  .co-side {
+    background: var(--gray-bg);
+    padding: 24px 22px;
+    border-left: 1px solid var(--divider);
+    min-width: 0;
+  }
+
+  .co-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .co-top-logo img { height: 38px; }
+  .co-secure {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text);
+  }
+
+  /* Step chevron header — REAL Renner style */
+  .steps-row {
+    display: flex;
+    margin-bottom: 0;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .step-cell {
+    padding: 14px 32px 14px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .step-cell.done.s-light {
+    background: #E0E0E0;
+    color: var(--text);
+  }
+  .step-cell.done.s-dark {
+    background: #555;
+    color: white;
+  }
+  .step-cell.active {
+    background: #000;
+    color: white;
+    flex: 1;
+    justify-content: center;
+    padding-right: 22px;
+  }
+  .step-cell .checkmark {
+    font-weight: 700;
+    font-size: 13px;
+  }
+  /* chevron arrow tips */
+  .step-cell.done.s-light::after,
+  .step-cell.done.s-dark::after {
+    content: '';
+    position: absolute;
+    top: 0; right: -18px;
+    width: 0; height: 0;
+    border-top: 25px solid transparent;
+    border-bottom: 25px solid transparent;
+    border-left: 18px solid;
+    z-index: 2;
+  }
+  .step-cell.done.s-light::after { border-left-color: #E0E0E0; }
+  .step-cell.done.s-dark::after { border-left-color: #555; }
+
+  /* 3-column inner layout for payment step */
+  .pay-grid {
+    display: grid;
+    grid-template-columns: minmax(140px, 170px) minmax(180px, 210px) minmax(0, 1fr);
+    gap: 0;
+    min-height: 560px;
+    margin-top: 24px;
+  }
+  .pay-recap {
+    padding-right: 18px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+    min-width: 0;
+    word-wrap: break-word;
+  }
+  .pay-recap .pr-line {
+    margin-bottom: 4px;
+  }
+  .pay-recap .pr-block {
+    margin-bottom: 18px;
+  }
+  .pay-recap .pr-strong { font-weight: 700; }
+  .pay-recap .pr-faint { color: var(--text-soft); }
+  .pay-recap .pr-alterar {
+    color: var(--text);
+    text-decoration: underline;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  /* Method list column */
+  .pm-list {
+    border-right: 1px solid var(--divider);
+    padding: 0 12px 0 0;
+  }
+  .pm-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--lighter-gray);
+    transition: background .12s;
+  }
+  .pm-row:hover { background: var(--lighter-gray); }
+  .pm-row.active {
+    background: rgba(226,0,26,.05);
+    border-left: 3px solid var(--brand-red);
+    padding-left: 9px;
+  }
+  .pm-row-icon {
+    width: 36px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .pm-row-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  /* Center stage */
+  .pm-stage {
+    padding: 0 0 0 32px;
+    display: flex; flex-direction: column;
+    min-height: 540px;
+    min-width: 0;
+  }
+  .pm-placeholder {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text);
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .pm-content { display: none; }
+  .pm-content.active { display: block; }
+
+  /* Renner method screen */
+  .rm-screen {
+    padding: 16px 32px 24px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .rm-title {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .rm-sub {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 24px;
+    line-height: 1.55;
+  }
+  .rm-sub strong { font-weight: 700; }
+
+  /* Renner-style underline field */
+  .rf { margin-bottom: 30px; }
+  .rf-label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+  }
+  .rf-input-row {
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1.5px solid var(--text);
+    padding-bottom: 8px;
+  }
+  .rf-icon { opacity: .55; flex-shrink: 0; color: var(--text-soft); }
+  .rf-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    padding: 4px 0;
+  }
+  .rf-input::placeholder { color: #BBB; }
+  .rf-row { display: flex; gap: 28px; }
+  .rf-row .rf { flex: 1; }
+  .rf-select-arrow {
+    color: var(--text-soft);
+    flex-shrink: 0;
+  }
+  .rf-help {
+    color: var(--text-soft);
+    cursor: help;
+    flex-shrink: 0;
+  }
+
+  /* Save card box */
+  .save-card-box {
+    border: 1px solid #D5D5D5;
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 24px;
+  }
+  .save-card-icon {
+    width: 32px; height: 32px;
+    flex-shrink: 0;
+    color: var(--text-soft);
+  }
+  .save-card-text { flex: 1; font-size: 13px; color: var(--text); line-height: 1.45; }
+  .save-card-text strong { display: block; font-weight: 700; margin-bottom: 4px; }
+  .save-card-cb {
+    width: 22px; height: 22px;
+    border: 1.5px solid #999;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  /* 2-cards toggle (Cartão de crédito) */
+  .two-cards-toggle {
+    background: #F2F2F2;
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 26px;
+  }
+  .tct-switch {
+    width: 38px; height: 20px;
+    background: #BBB;
+    border-radius: 10px;
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .tct-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: left .2s;
+  }
+  .tct-switch.on { background: var(--text); }
+  .tct-switch.on::after { left: 20px; }
+  .tct-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* PIX dicas */
+  .pix-tips {
+    display: flex; flex-direction: column; gap: 18px;
+    margin: 8px 0 30px;
+    padding: 0;
+  }
+  .pix-tip-row {
+    display: flex; align-items: center; gap: 18px;
+    position: relative;
+    min-height: 44px;
+  }
+  .pix-tip-icon {
+    width: 44px; height: 44px;
+    border: 2px solid #32BCAD;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    background: white;
+    z-index: 2;
+  }
+  .pix-tip-row::before {
+    content: '';
+    position: absolute;
+    left: 21px; top: 46px;
+    width: 0;
+    height: 18px;
+    border-left: 2px dashed #32BCAD;
+  }
+  .pix-tip-row:last-child::before { display: none; }
+  .pix-tip-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .pix-tip-text strong { font-weight: 700; }
+
+  .pix-footer-logo {
+    display: flex; justify-content: center; margin-top: 18px;
+  }
+  .pix-logo-mark {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pix-logo-mark svg { fill: #32BCAD; }
+  .pix-logo-text {
+    font-family: 'Asap', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #32BCAD;
+    letter-spacing: -.5px;
+  }
+  .pix-logo-sub {
+    font-size: 7px;
+    color: #999;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* CTA button — large Renner style */
+  .rm-cta {
+    background: var(--text);
+    color: white;
+    border: none;
+    padding: 18px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity .15s;
+  }
+  .rm-cta:hover { opacity: .9; }
+  .rm-cta.disabled {
+    background: #C0C0C0;
+    color: white;
+    cursor: not-allowed;
+  }
+
+  /* Cartão Renner footer note */
+  .rm-help-text {
+    font-size: 12.5px;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.6;
+    margin: 0 0 24px;
+    padding: 0 12px;
+  }
+
+  /* Footer (newsletter) */
+  .site-footer {
+    background: var(--gray-bg);
+    padding: 22px 40px;
+    display: flex; align-items: center; gap: 32px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-stores {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .footer-news {
+    flex: 1;
+    display: flex; align-items: center; gap: 16px;
+    min-width: 400px;
+  }
+  .footer-news-label { font-size: 13px; color: var(--text); }
+  .footer-interest-select {
+    border: none;
+    border-bottom: 1px solid var(--text);
+    background: transparent;
+    padding: 4px 22px 4px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    appearance: none;
+    cursor: pointer;
+    color: var(--text);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    background-size: 14px;
+  }
+  .footer-email-input {
+    border: none;
+    border-bottom: 1px solid var(--text);
+    background: transparent;
+    padding: 4px 0;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    min-width: 260px;
+  }
+  .footer-cta {
+    background: var(--text);
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+  }
+
+  /* Processing & 3DS & Success overlays */
+  .checkout-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.7);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .checkout-overlay.show { display: flex; }
+  .overlay-card {
+    background: white;
+    padding: 40px 48px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    border-radius: 4px;
+  }
+  .overlay-spinner {
+    width: 56px; height: 56px;
+    border: 4px solid #E0E0E0;
+    border-top-color: var(--brand-red);
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .overlay-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .overlay-sub {
+    font-size: 13.5px;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+
+  /* 3DS overlay */
+  .tds-card {
+    background: white;
+    border-radius: 4px;
+    max-width: 420px;
+    width: 90%;
+    padding: 28px 32px;
+  }
+  .tds-bank-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #EAEAEA;
+  }
+  .tds-bank-name {
+    font-size: 20px;
+    font-weight: 900;
+    color: #EC7000;
+    letter-spacing: -1px;
+  }
+  .tds-3ds-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: #777;
+    background: #F2F2F2;
+    padding: 4px 8px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .tds-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .tds-msg {
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .tds-hint {
+    font-size: 12px;
+    color: var(--text-soft);
+    background: #F7F7F7;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+  }
+  .tds-otp-row {
+    display: flex; gap: 8px; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .tds-otp {
+    width: 40px; height: 48px;
+    border: 1.5px solid #DDD;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    background: white;
+    outline: none;
+    font-family: inherit;
+    border-radius: 4px;
+    color: var(--text);
+  }
+  .tds-otp:focus { border-color: #EC7000; }
+  .tds-otp.filled { background: #FFF4E5; border-color: #EC7000; color: #EC7000; }
+  .tds-verify-btn {
+    width: 100%;
+    background: #EC7000;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  /* PIX QR overlay */
+  .pix-overlay-card {
+    background: white;
+    padding: 32px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    border-radius: 4px;
+  }
+  .pix-overlay-qr {
+    width: 220px; height: 220px;
+    margin: 0 auto 18px;
+    background:
+      repeating-linear-gradient(0deg, #000 0 5px, transparent 5px 10px),
+      repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 10px);
+    border: 12px solid white;
+    box-shadow: 0 0 0 1px #DDD;
+  }
+  .pix-overlay-amount {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .pix-overlay-counter {
+    font-size: 13px;
+    color: var(--brand-red);
+    font-weight: 600;
+  }
+
+  /* Success overlay */
+  .success-card {
+    background: white;
+    padding: 40px 32px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    border-radius: 4px;
+  }
+  .success-glow {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: #16A34A;
+    margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px rgba(22,163,74,.3);
+    animation: pop .45s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  .success-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .success-sub {
+    font-size: 14px;
+    color: var(--text-soft);
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+  .success-order {
+    background: var(--lighter-gray);
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    text-align: left;
+    border-radius: 4px;
+  }
+  .success-order-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px;
+    color: var(--text);
+    padding: 4px 0;
+  }
+  .success-order-row .l { color: var(--text-soft); }
+  .success-order-row .v { font-weight: 700; }
+  .success-cta {
+    background: var(--brand-red);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  /* Renner-specific method icons (inline SVGs styled as the screenshot) */
+  .ico-cartao-renner {
+    width: 34px; height: 22px;
+    background: linear-gradient(135deg, #B8001F 0%, #B8001F 50%, #000 50%, #000 100%);
+    border-radius: 2px;
+    position: relative;
+  }
+  .ico-cartao-renner::after {
+    content: 'r';
+    position: absolute;
+    top: 2px; left: 4px;
+    color: white;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .ico-pix {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ico-credit {
+    width: 28px; height: 20px;
+    border: 1.5px solid #555;
+    border-radius: 2px;
+    position: relative;
+  }
+  .ico-credit::before {
+    content: '';
+    position: absolute;
+    top: 3px; left: 0; right: 0;
+    height: 4px;
+    background: #555;
+  }
+  .ico-meu-cartao {
+    width: 30px; height: 20px;
+    background: linear-gradient(135deg, #C39A4A 0%, #E8C76B 100%);
+    border-radius: 2px;
+    position: relative;
+  }
+  .ico-meu-cartao::after {
+    content: '$';
+    position: absolute;
+    top: 1px; left: 4px;
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+  .ico-presente {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ico-caixa {
+    width: 30px; height: 22px;
+    background: #005CA9;
+    border-radius: 2px;
+    color: white;
+    font-size: 8px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+  }
+  .ico-c2p {
+    width: 32px; height: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Section title (PT-BR translation of Renner's "POR FAVOR INFORME...") */
+  .co-section-head {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .co-section-head h2 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .co-section-head .required-note {
+    font-size: 13px;
+    color: var(--brand-red);
+    font-style: italic;
+  }
+
+  /* Yuno SDK Lite container */
+  .yuno-section {
+    padding: 8px 0;
+  }
+  .yuno-annotation {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600;
+    color: rgba(0,0,0,.4);
+    margin-bottom: 14px;
+    letter-spacing: .3px;
+  }
+  .yuno-annotation::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--brand-red);
+  }
+  .yuno-annotation code {
+    font-family: 'Menlo','Monaco',monospace;
+    background: rgba(0,0,0,.04);
+    padding: 1px 6px;
+    border-radius: 2px;
+    color: var(--brand-red);
+  }
+
+  #yuno-payment-form {
+    margin-bottom: 12px;
+  }
+  .pm-tile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--divider);
+    background: var(--white);
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: background .12s;
+  }
+  .pm-tile:hover { background: var(--lighter-gray); }
+  .pm-tile.selected {
+    background: rgba(226,0,26,.04);
+    border-color: var(--brand-red);
+    z-index: 1;
+    position: relative;
+  }
+  .pm-tile-radio {
+    width: 18px; height: 18px;
+    border: 2px solid #999;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pm-tile.selected .pm-tile-radio { border-color: var(--brand-red); }
+  .pm-tile.selected .pm-tile-radio::after {
+    content: '';
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--brand-red);
+  }
+  .pm-tile-icon { flex-shrink: 0; }
+  .pm-tile-name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .pm-tile-sub {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+  .pm-tile-logos {
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* Logos (sharp corners, mono-friendly) */
+  .l-visa { background: white; color: #1A1F71; font-size: 11px; font-weight: 900; font-style: italic; padding: 3px 6px; border: 1px solid var(--divider); }
+  .l-mc { display: flex; align-items: center; }
+  .l-mc .mc1 { width: 18px; height: 18px; border-radius: 50%; background: #EB001B; }
+  .l-mc .mc2 { width: 18px; height: 18px; border-radius: 50%; background: #F79E1B; margin-left: -8px; }
+  .l-amex { background: #016FD0; color: white; font-size: 8px; font-weight: 900; padding: 4px 5px; line-height: 1.2; text-align: center; }
+  .l-elo { background: #000; color: white; font-size: 10px; font-weight: 800; padding: 3px 6px; font-style: italic; }
+  .l-hipercard { background: #B11116; color: white; font-size: 10px; font-weight: 800; padding: 3px 6px; }
+  .l-pix { background: #32BCAD; color: white; font-size: 11px; font-weight: 800; padding: 4px 9px; letter-spacing: .3px; }
+  .l-mp { background: #009EE3; color: white; font-size: 10px; font-weight: 800; padding: 4px 8px; letter-spacing: .2px; }
+  .l-boleto { border: 1px solid #999; color: #333; font-size: 10px; font-weight: 700; padding: 4px 8px; background: white; }
+  .l-paypal-dark { color: #003087; font-size: 14px; font-weight: 900; font-style: italic; }
+  .l-paypal-light { color: #009CDE; font-size: 14px; font-weight: 900; font-style: italic; margin-left: -2px; }
+  .l-abitab { background: #0066B3; color: white; font-size: 10px; font-weight: 800; padding: 4px 8px; }
+  .l-oca { background: #E20613; color: white; font-size: 10px; font-weight: 800; padding: 4px 8px; }
+
+  /* Card form (Yuno Secure Fields simulation — Renner styled) */
+  .card-form {
+    border: 1px solid var(--brand-red);
+    background: var(--white);
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: -1px;
+    display: none;
+  }
+  .card-form.open { display: block; }
+  .cf-topbar {
+    background: rgba(226,0,26,.05);
+    padding: 9px 16px;
+    border-bottom: 1px solid rgba(226,0,26,.15);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cf-topbar-left {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 600; color: var(--brand-red);
+  }
+  .cf-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-red); }
+  .cf-topbar-right { font-size: 11px; font-weight: 800; color: var(--brand-red); letter-spacing: 1px; }
+  .cf-body { padding: 22px 22px; }
+
+  /* Underline form fields (Renner style) */
+  .ufi { margin-bottom: 22px; }
+  .ufi-label {
+    display: block;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .ufi-label .req { color: var(--brand-red); }
+  .ufi-input-row {
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1.5px solid var(--text);
+    padding-bottom: 6px;
+  }
+  .ufi-icon { opacity: .55; flex-shrink: 0; }
+  .ufi-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    padding: 4px 0;
+  }
+  .ufi-input::placeholder { color: #999; font-style: italic; }
+  .ufi-row { display: flex; gap: 16px; }
+  .ufi-row .ufi { flex: 1; }
+
+  .cf-pci {
+    font-size: 11px; color: #888;
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 4px;
+  }
+
+  /* PIX QR placeholder (only visible when PIX method selected) */
+  .pix-block {
+    border: 1px solid #32BCAD;
+    background: rgba(50,188,173,.04);
+    padding: 22px;
+    display: none;
+    margin-bottom: -1px;
+  }
+  .pix-block.open { display: block; }
+  .pix-qr {
+    width: 160px; height: 160px;
+    background:
+      repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 8px),
+      repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 8px);
+    margin: 0 auto 16px;
+    border: 8px solid white;
+    box-shadow: 0 0 0 1px #ddd;
+  }
+  .pix-txt { font-size: 13px; color: var(--text); text-align: center; }
+  .pix-txt strong { color: #32BCAD; }
+
+  /* Pay area */
+  .co-pay-area {
+    margin-top: 26px;
+    display: flex; gap: 14px;
+  }
+  .btn-pay-primary {
+    flex: 1;
+    background: var(--brand-red);
+    color: white;
+    border: none;
+    padding: 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .12s;
+  }
+  .btn-pay-primary:hover { background: var(--brand-red-dark); }
+  .btn-back {
+    background: white;
+    color: var(--text);
+    border: 1.5px solid var(--text);
+    padding: 18px 28px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* ============================================================ */
+  /* RIGHT SIDEBAR (RESUMO DA COMPRA)                              */
+  /* ============================================================ */
+
+  .side-secure {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 22px;
+    justify-content: flex-end;
+  }
+
+  .side-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text);
+    text-transform: uppercase;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+  }
+
+  .side-frete-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #ccc;
+    border-top: 1px solid #ccc;
+    margin: 0 0 0 0;
+  }
+  .side-frete-block .l {
+    font-size: 14px;
+    color: var(--text);
+  }
+  .side-frete-block .l-strong { font-weight: 700; }
+  .side-frete-block .l-sub {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-top: 3px;
+    letter-spacing: .5px;
+  }
+  .side-gratis-badge {
+    background: var(--brand-red);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    letter-spacing: .8px;
+    border-radius: 14px;
+    text-transform: uppercase;
+  }
+
+  .side-product {
+    display: flex; gap: 10px;
+    padding: 8px 0 16px;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 14px;
+  }
+  .side-product-img {
+    width: 60px; height: 60px;
+    background: white;
+    border: 1px solid #ddd;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .side-product-img .placeholder {
+    font-size: 8px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .side-product-info { flex: 1; min-width: 0; }
+  .side-product-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .side-product-meta {
+    font-size: 11px;
+    color: var(--text-soft);
+  }
+
+  .side-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #ccc;
+    font-size: 14px;
+  }
+  .side-row:last-of-type { border-bottom: none; }
+  .side-row .l { color: var(--text); font-weight: 500; }
+  .side-row .v { color: var(--text); font-weight: 500; }
+  .side-row.discount .v { color: var(--brand-red); }
+
+  .side-total {
+    background: #555;
+    color: white;
+    padding: 16px 18px;
+    margin: 14px -28px 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .side-total .l { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .side-total .v { font-size: 18px; font-weight: 800; }
+
+  .side-installments {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-soft);
+    padding: 12px 0 0;
+    line-height: 1.5;
+  }
+  .side-installments strong { color: var(--text); }
+
+  /* ============================================================ */
+  /* WALKTHROUGH (light-theme adapt of Cinépolis walkthrough)      */
+  /* ============================================================ */
+
+  .wt-section {
+    background: var(--white);
+    border-top: 1px solid var(--divider);
+    padding: 70px 32px 80px;
+    margin-top: 40px;
+  }
+  .wt-header {
+    text-align: center;
+    margin-bottom: 44px;
+    max-width: 700px;
+    margin-left: auto; margin-right: auto;
+  }
+  .wt-label {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(226,0,26,.08);
+    border: 1px solid rgba(226,0,26,.2);
+    color: var(--brand-red);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .wt-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .wt-title em { font-style: normal; color: var(--brand-red); }
+  .wt-sub {
+    font-size: 14px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  .wt-body {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .wt-trail {
+    display: flex; align-items: center;
+    margin-bottom: 26px;
+    overflow-x: auto;
+    padding: 6px 4px;
+    scrollbar-width: none;
+  }
+  .wt-trail::-webkit-scrollbar { display: none; }
+  .wt-trail-dot {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1.5px solid var(--divider);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    color: #999;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .wt-trail-dot.done {
+    background: rgba(226,0,26,.08);
+    border-color: rgba(226,0,26,.3);
+    color: var(--brand-red);
+  }
+  .wt-trail-dot.active {
+    background: var(--brand-red);
+    border-color: var(--brand-red);
+    color: white;
+    box-shadow: 0 0 0 4px rgba(226,0,26,.15);
+  }
+  .wt-trail-line {
+    flex: 1; height: 1.5px; background: var(--divider);
+    min-width: 12px;
+  }
+  .wt-trail-line.done { background: rgba(226,0,26,.3); }
+
+  .wt-card {
+    background: var(--white);
+    border: 1px solid var(--divider);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.04);
+  }
+  .wt-card-top {
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--divider);
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .wt-step-circle {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .wt-card-meta { flex: 1; min-width: 0; }
+  .wt-layer-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 2px;
+    margin-bottom: 7px;
+  }
+  .wt-layer-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .wt-card-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.2px;
+    color: var(--text);
+  }
+  .wt-card-desc {
+    padding: 18px 24px;
+    font-size: 13.5px;
+    color: var(--text-soft);
+    line-height: 1.7;
+    border-bottom: 1px solid var(--divider);
+  }
+  .wt-card-desc strong { color: var(--text); }
+  .wt-card-desc code {
+    font-family: 'Menlo', monospace;
+    background: rgba(226,0,26,.07);
+    color: var(--brand-red);
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 12px;
+  }
+
+  .wt-tabs-row {
+    display: flex;
+    border-bottom: 1px solid var(--divider);
+  }
+  .wt-tab {
+    background: transparent;
+    border: none;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-soft);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .15s;
+  }
+  .wt-tab.on {
+    color: var(--brand-red);
+    border-bottom-color: var(--brand-red);
+  }
+
+  .wt-code-block { background: #FAFAFA; }
+  .wt-code-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 18px;
+    border-bottom: 1px solid var(--divider);
+    background: var(--white);
+  }
+  .wt-code-label {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 600; color: #888;
+    font-family: 'Menlo','Monaco',monospace;
+  }
+  .wt-code-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .wt-method {
+    font-size: 10px; font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: .5px;
+  }
+  .wt-method.POST { background: #16A34A; color: white; }
+  .wt-method.GET { background: #2563EB; color: white; }
+  .wt-method.SDK { background: var(--brand-red); color: white; }
+  .wt-method.UI { background: #D97706; color: white; }
+  .wt-method.CB { background: #6B7280; color: white; }
+
+  .wt-code-pre {
+    margin: 0;
+    padding: 18px 22px;
+    font-family: 'Menlo','Monaco',monospace;
+    font-size: 12px;
+    line-height: 1.75;
+    color: #444;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .wt-code-pre .k { color: #0070C0; font-weight: 600; }
+  .wt-code-pre .s { color: #088654; }
+  .wt-code-pre .p { color: #B8001F; }
+  .wt-code-pre .c { color: #999; font-style: italic; }
+  .wt-code-pre .n { color: #D97706; }
+  .wt-code-pre .f { color: #7C3AED; }
+
+  .wt-resp-bar {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 22px;
+    background: var(--white);
+    border-bottom: 1px solid var(--divider);
+  }
+  .wt-resp-badge {
+    background: rgba(22,163,74,.12);
+    color: #16A34A;
+    font-size: 11px; font-weight: 800;
+    padding: 4px 10px;
+    letter-spacing: .3px;
+  }
+  .wt-resp-badge.sdk { background: rgba(226,0,26,.1); color: var(--brand-red); }
+  .wt-resp-badge.tds { background: rgba(217,119,6,.12); color: #D97706; }
+  .wt-resp-meta { font-size: 12px; color: var(--text-soft); }
+
+  .wt-controls {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 22px;
+    justify-content: center;
+  }
+  .wt-nav-btn {
+    background: white;
+    border: 1.5px solid var(--text);
+    color: var(--text);
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .wt-nav-btn:disabled { opacity: .35; cursor: not-allowed; }
+  .wt-counter {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin: 0 8px;
+  }
+
+  /* ============================================================ */
+  /* RECOMMENDATIONS SECTION (pain points → Yuno solutions)        */
+  /* ============================================================ */
+  .rec-section {
+    background: var(--white);
+    padding: 70px 32px 50px;
+    border-top: 1px solid var(--divider);
+  }
+  .rec-header {
+    text-align: center;
+    margin-bottom: 44px;
+    max-width: 720px;
+    margin-left: auto; margin-right: auto;
+  }
+  .rec-label {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(226,0,26,.08);
+    border: 1px solid rgba(226,0,26,.2);
+    color: var(--brand-red);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase;
+    padding: 5px 12px;
+    margin-bottom: 16px;
+  }
+  .rec-title {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -.4px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .rec-title em { font-style: normal; color: var(--brand-red); }
+  .rec-sub {
+    font-size: 14px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  .rec-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .rec-card {
+    background: var(--white);
+    border: 1px solid var(--divider);
+    padding: 30px 28px;
+    border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.03);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .rec-card:hover {
+    box-shadow: 0 8px 28px rgba(0,0,0,.08);
+    transform: translateY(-2px);
+  }
+  .rec-icon-wrap {
+    width: 44px; height: 44px;
+    background: rgba(226,0,26,.08);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    border-radius: 4px;
+  }
+  .rec-icon-wrap svg { color: var(--brand-red); }
+  .rec-card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .rec-card-detail {
+    font-size: 13.5px;
+    color: var(--text-soft);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .rec-card-detail code {
+    background: #FFF1F3;
+    padding: 1px 5px;
+    color: var(--brand-red);
+    font-family: 'Menlo', monospace;
+    font-size: 12px;
+  }
+  .rec-doc-link {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--brand-red);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: .3px;
+  }
+  .rec-doc-link::after { content: '→'; }
+
+  @media (max-width: 900px) {
+    .rec-grid { grid-template-columns: 1fr; }
+  }
+
+  /* country tab views */
+  .ctry-view { display: none; }
+  .ctry-view.active { display: block; }
+
+  /* hide elements per country */
+  .br-only, .ar-only, .uy-only { display: none; }
+  .ctry-view[data-c="BR"] .br-only,
+  .ctry-view[data-c="AR"] .ar-only,
+  .ctry-view[data-c="UY"] .uy-only { display: revert; }
+
+  /* ============================================================ */
+  /* RESPONSIVE                                                    */
+  /* ============================================================ */
+
+  /* Laptop (≤ 1280px) — narrow sidebar */
+  @media (max-width: 1280px) {
+    .category-nav {
+      overflow-x: auto;
+      scrollbar-width: none;
+      justify-content: flex-start;
+      padding: 14px 20px;
+    }
+    .category-nav::-webkit-scrollbar { display: none; }
+    .cat-link { white-space: nowrap; }
+    .checkout-inner { grid-template-columns: minmax(0, 1fr) 280px; }
+    .pay-grid { grid-template-columns: minmax(120px, 150px) minmax(170px, 200px) minmax(0, 1fr); }
+    .pm-stage { padding-left: 26px; }
+    .rm-screen { padding: 16px 20px 24px; }
+  }
+
+  /* Tablet (≤ 1100px) — collapse sidebar below main */
+  @media (max-width: 1100px) {
+    .checkout-inner { grid-template-columns: 1fr; }
+    .co-side {
+      border-left: none;
+      border-top: 1px solid var(--divider);
+      padding: 22px 24px;
+    }
+    .side-secure { justify-content: flex-start; }
+    .side-total { margin: 14px -22px 0; }
+    .pay-grid { grid-template-columns: minmax(140px, 170px) minmax(180px, 210px) minmax(0, 1fr); }
+  }
+
+  /* Small tablet (≤ 900px) — stack pay-grid */
+  @media (max-width: 900px) {
+    .utility-bar { display: none; }
+    .pay-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .pay-recap {
+      padding: 16px;
+      background: var(--lighter-gray);
+      border-radius: 4px;
+      padding-right: 16px;
+    }
+    .pm-list {
+      border-right: none;
+      border-bottom: 1px solid var(--divider);
+      padding: 0 0 6px;
+    }
+    .pm-stage {
+      padding: 6px 0 0;
+      min-height: auto;
+    }
+    .rm-screen { padding: 16px 8px; }
+    .rm-cta { padding: 16px; }
+  }
+
+  /* Mobile (≤ 640px) */
+  @media (max-width: 640px) {
+    .brand-tabs { padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+    .brand-tabs::-webkit-scrollbar { display: none; }
+    .brand-tab { padding: 10px 16px; font-size: 11px; flex-shrink: 0; }
+    .main-header {
+      padding: 14px 16px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .mh-logo img { height: 30px; }
+    .mh-search {
+      order: 3;
+      width: 100%;
+      padding: 8px 14px;
+    }
+    .mh-actions { gap: 14px; }
+    .mh-login { display: none; }
+    .category-nav { padding: 10px 16px; gap: 18px; }
+    .cat-link { font-size: 12px; }
+    .coupon-strip {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 16px;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .top-promo { font-size: 11px; padding: 7px 12px; }
+
+    .demo-intro {
+      margin-top: 28px;
+      padding: 0 16px;
+    }
+    .demo-title { font-size: 22px; }
+    .demo-sub { font-size: 13px; }
+
+    .country-tabs { padding: 0 16px; flex-wrap: wrap; gap: 4px; }
+    .ct-tab {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 8px;
+      font-size: 12px;
+      letter-spacing: 0;
+      border: 1.5px solid var(--divider);
+    }
+    .ct-tab:last-child { border-right: 1.5px solid var(--divider); }
+    .ct-tab span.flag { font-size: 14px; }
+
+    .checkout-wrap { padding: 0 12px; margin-bottom: 32px; }
+    .co-main { padding: 16px; min-height: auto; }
+    .co-top { margin-bottom: 14px; }
+    .co-top-logo img { height: 28px; }
+
+    .steps-row {
+      flex-direction: column;
+    }
+    .step-cell {
+      padding: 10px 14px;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+      width: 100%;
+      flex: none;
+      justify-content: flex-start;
+    }
+    .step-cell.done.s-light::after,
+    .step-cell.done.s-dark::after { display: none; }
+    .step-cell + .step-cell { padding-left: 14px; }
+
+    .rm-title { font-size: 13px; letter-spacing: 1.5px; }
+    .rm-sub { font-size: 13px; }
+    .rf-row { flex-direction: column; gap: 0; }
+    .rf-row .rf { width: 100%; }
+    .two-cards-toggle { padding: 12px 14px; }
+    .tct-label { font-size: 11px; letter-spacing: 1px; }
+    .save-card-box { padding: 14px; gap: 10px; }
+    .save-card-icon { width: 26px; height: 26px; }
+    .save-card-text { font-size: 12px; }
+    .rm-cta { font-size: 13px; letter-spacing: 2px; padding: 16px; }
+    .pix-tips { padding-left: 0; }
+    .pix-tip-text { font-size: 13px; }
+    .pix-tip-icon { width: 36px; height: 36px; }
+    .pix-tip-row::before { left: 17px; top: 36px; }
+
+    .side-total { margin: 14px -20px 0; padding: 14px 16px; }
+    .side-total .v { font-size: 16px; }
+
+    .rec-section { padding: 50px 16px 40px; }
+    .rec-title { font-size: 22px; }
+    .rec-sub { font-size: 13px; }
+    .rec-card { padding: 22px 18px; }
+    .rec-card-title { font-size: 15px; }
+
+    .wt-section { padding: 50px 16px 60px; }
+    .wt-title { font-size: 22px; }
+    .wt-body { padding: 0; }
+    .wt-card-top { padding: 18px 16px 14px; gap: 10px; }
+    .wt-step-circle { width: 34px; height: 34px; font-size: 14px; }
+    .wt-card-title { font-size: 16px; }
+    .wt-card-desc { padding: 14px 16px; font-size: 13px; }
+    .wt-code-pre { font-size: 11px; padding: 14px; }
+    .wt-controls { flex-wrap: wrap; }
+    .wt-nav-btn { padding: 9px 14px; font-size: 11px; letter-spacing: .3px; }
+
+    .site-footer {
+      padding: 18px 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .footer-news {
+      flex-wrap: wrap;
+      min-width: 0;
+      width: 100%;
+      gap: 10px;
+    }
+    .footer-email-input { min-width: 0; flex: 1; }
+
+    .overlay-card, .tds-card, .pix-overlay-card, .success-card {
+      padding: 28px 22px;
+      width: 92%;
+    }
+    .tds-otp { width: 36px; height: 44px; font-size: 18px; }
+    .pix-overlay-qr { width: 180px; height: 180px; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ============ RENNER GLOBAL HEADER ============ -->
+<div class="top-promo">Seleção com 3 = 30% OFF* extra</div>
+
+<div class="brand-tabs">
+  <div class="brand-tab active"><span class="bt-r">r</span>RENNER</div>
+  <div class="brand-tab">ASHUA</div>
+  <div class="brand-tab">repassa</div>
+</div>
+
+<div class="utility-bar">
+  <span class="util-link">Cartão-presente</span>
+  <span class="util-link">Pagamento</span>
+  <span class="util-link">Lojas</span>
+  <span class="util-link">Atendimento</span>
+  <span class="util-link">Blog</span>
+  <span class="util-link">Sustentabilidade</span>
+  <span class="util-link wa">Compre pelo Whatsapp</span>
+  <span class="util-link">Cartões Renner</span>
+</div>
+
+<div class="main-header">
+  <div class="mh-logo"><img src="renner-logo.png" alt="Lojas Renner"></div>
+  <div class="mh-search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="text" placeholder="Buscar produtos">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+  </div>
+  <div class="mh-actions">
+    <span class="mh-login">Entre ou cadastre-se</span>
+    <svg class="mh-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <div class="mh-bag">
+      <svg class="mh-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="mh-bag-count">1</span>
+    </div>
+  </div>
+</div>
+
+<div class="category-nav">
+  <span class="cat-link">Ofertas</span>
+  <span class="cat-link">Novidades</span>
+  <span class="cat-link">Feminino</span>
+  <span class="cat-link">Masculino</span>
+  <span class="cat-link">Infantil</span>
+  <span class="cat-link">Beleza</span>
+  <span class="cat-link">Básicos</span>
+  <span class="cat-link">Jeans</span>
+  <span class="cat-link">Acessórios</span>
+  <span class="cat-link">Calçados</span>
+  <span class="cat-link">Esportivo</span>
+  <span class="cat-link">Moda Praia</span>
+  <span class="cat-link">Moda Íntima</span>
+  <span class="cat-link">Lojas Parceiras</span>
+  <span class="cat-link">Ashua</span>
+</div>
+
+<div class="coupon-strip">
+  <span>Use o cupom <strong>PRIMEIRA10</strong> e ganhe <strong>10% OFF</strong> na primeira compra. <a>Ver condições.</a></span>
+  <span class="coupon-chip">PRIMEIRA10
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+  </span>
+</div>
+
+<!-- ============ DEMO INTRO ============ -->
+<div class="demo-intro">
+  <div class="demo-badge"><span style="width:5px;height:5px;border-radius:50%;background:#E2001A;"></span>LIVE DEMO · YUNO SDK LITE</div>
+  <h1 class="demo-title">Checkout Renner × <em>Yuno SDK Lite</em></h1>
+  <p class="demo-sub">Mesma integração, três mercados. O SDK monta os métodos disponíveis em cada país sem mudar a lógica de negócio do frontend Renner.</p>
+</div>
+
+<!-- ============ COUNTRY TABS ============ -->
+<div class="country-tabs">
+  <button class="ct-tab active" data-country="BR" onclick="switchCountry('BR')"><span class="flag">🇧🇷</span> Brasil</button>
+  <button class="ct-tab" data-country="AR" onclick="switchCountry('AR')"><span class="flag">🇦🇷</span> Argentina</button>
+  <button class="ct-tab" data-country="UY" onclick="switchCountry('UY')"><span class="flag">🇺🇾</span> Uruguay</button>
+</div>
+
+<!-- ============ CHECKOUT (per-country views) ============ -->
+<div class="checkout-wrap">
+
+  <!-- ===== BR ===== -->
+  <div class="ctry-view active" data-c="BR">
+  <div class="checkout-frame">
+    <div class="checkout-inner">
+      <div class="co-main">
+        <div class="co-top">
+          <div class="co-top-logo"><img src="renner-logo.png" alt="Renner"></div>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-cell done s-light"><span class="checkmark">✓</span> IDENTIFICAÇÃO</div>
+          <div class="step-cell done s-dark"><span class="checkmark">✓</span> ENTREGA</div>
+          <div class="step-cell active">PAGAMENTO</div>
+        </div>
+
+        <div class="pay-grid">
+          <!-- LEFT RECAP -->
+          <div class="pay-recap">
+            <div class="pr-block">
+              <div class="pr-line">andyara.pedrosa@y.uno</div>
+              <div class="pr-line pr-strong">Andyara Pedrosa</div>
+              <div class="pr-line">(22) 2222-2222</div>
+            </div>
+            <div class="pr-block">
+              <div class="pr-line pr-strong">Entrega 1 de 1</div>
+              <div class="pr-line pr-strong">Normal</div>
+              <div class="pr-line pr-faint">A partir de <strong>4 dias úteis</strong></div>
+              <div class="pr-line pr-faint" style="margin-top:10px;">Avenida Augusto de</div>
+              <div class="pr-line pr-faint">Lima, 1105 &nbsp;Centro</div>
+              <div class="pr-line pr-faint">CEP: 30190-001</div>
+              <div class="pr-line pr-faint">Belo Horizonte - MG</div>
+            </div>
+            <a class="pr-alterar">Alterar</a>
+          </div>
+
+          <!-- METHOD LIST -->
+          <div class="pm-list" id="yuno-payment-form-br">
+            <div class="pm-row" onclick="selectPM(this,'br','renner')">
+              <div class="pm-row-icon"><div class="ico-cartao-renner"></div></div>
+              <div class="pm-row-name">Cartão Renner</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'br','pix')">
+              <div class="pm-row-icon">
+                <svg width="22" height="22" viewBox="0 0 32 32" fill="#32BCAD"><path d="M9.7 11.5l-3.3 3.3a1.7 1.7 0 0 0 0 2.4l3.3 3.3 2.1-2.1-3.3-3.3 3.3-3.3-2.1-2.3zm12.6 0L20.2 13.6l3.3 3.3-3.3 3.3 2.1 2.1 3.3-3.3a1.7 1.7 0 0 0 0-2.4l-3.3-3.3zM16 5.2l-2.3 2.3-3.3 3.3 2.1 2.1 3.5-3.5 3.5 3.5 2.1-2.1L18.3 7.5 16 5.2zm0 14.5l-3.5-3.5-2.1 2.1 3.3 3.3 2.3 2.3 2.3-2.3 3.3-3.3-2.1-2.1L16 19.7z"/></svg>
+              </div>
+              <div class="pm-row-name">PIX</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'br','credit')">
+              <div class="pm-row-icon"><div class="ico-credit"></div></div>
+              <div class="pm-row-name">Cartão de crédito</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'br','meu')">
+              <div class="pm-row-icon"><div class="ico-meu-cartao"></div></div>
+              <div class="pm-row-name">Meu Cartão</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'br','presente')">
+              <div class="pm-row-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E2001A" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              </div>
+              <div class="pm-row-name">Cartão-Presente</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'br','caixa')">
+              <div class="pm-row-icon"><div class="ico-caixa">CAIXA</div></div>
+              <div class="pm-row-name">Cartão Virtual de Débito Caixa</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'br','c2p')">
+              <div class="pm-row-icon">
+                <svg width="32" height="18" viewBox="0 0 32 18" fill="none"><path d="M8 4 L12 9 L8 14" stroke="#FF6B00" stroke-width="2.5" fill="none"/><path d="M14 4 L18 9 L14 14" stroke="#1A6BB8" stroke-width="2.5" fill="none"/></svg>
+              </div>
+              <div class="pm-row-name">Click To Pay</div>
+            </div>
+          </div>
+
+          <!-- CENTER STAGE -->
+          <div class="pm-stage">
+            <div class="yuno-annotation" style="margin-bottom:18px;">
+              <code>#yuno-payment-form</code> · <code>yuno.mountCheckoutLite()</code>
+            </div>
+
+            <!-- placeholder shown by default -->
+            <div class="pm-placeholder" id="pm-placeholder-br">ESCOLHA A FORMA DE PAGAMENTO</div>
+
+            <!-- Cartão Renner -->
+            <div class="pm-content" data-pm="renner">
+              <div class="rm-screen">
+                <div class="rm-title">CARTÃO RENNER</div>
+                <div class="rm-sub">Preencha o número do cartão para visualizar a quantidade de parcelas.</div>
+                <div class="rf">
+                  <label class="rf-label">Número do cartão</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"></div>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">Quantidade de parcelas</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"><svg class="rf-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg></div>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">Senha do cartão</label>
+                  <div class="rf-input-row"><input class="rf-input" type="password"></div>
+                </div>
+                <div class="save-card-box">
+                  <svg class="save-card-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="18" cy="16" r="2.5" fill="currentColor" stroke="none"/><polyline points="17 16 17.7 16.7 19.2 15.2" stroke="white" stroke-width="1.2"/></svg>
+                  <div class="save-card-text">
+                    <strong>Salvar cartão para próximas compras</strong>
+                    Você poderá salvar até 3 cartões.<br>Somente será salvo o nome, o número do cartão e data de validade.
+                  </div>
+                  <div class="save-card-cb"></div>
+                </div>
+                <div class="rm-help-text">Às vezes, a gente esquece ou até perde a senha do cartão. Nesses casos, vá até uma loja física e peça uma nova senha pra alguém do time. Lembre-se de levar um documento de identificação com foto.</div>
+                <button class="rm-cta" onclick="simulateCheckout('renner','br')">FINALIZAR PEDIDO</button>
+              </div>
+            </div>
+
+            <!-- PIX -->
+            <div class="pm-content" data-pm="pix">
+              <div class="rm-screen">
+                <div class="rm-title">PIX</div>
+                <div class="rm-sub">Siga nossas dicas e faça um <strong>Pix</strong>!</div>
+                <div class="pix-tips">
+                  <div class="pix-tip-row">
+                    <div class="pix-tip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#32BCAD" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><line x1="14" y1="17" x2="21" y2="17"/><line x1="17" y1="14" x2="17" y2="21"/></svg></div>
+                    <div class="pix-tip-text">Clique em Finalizar Pedido para gerar o código QR de pagamento.</div>
+                  </div>
+                  <div class="pix-tip-row">
+                    <div class="pix-tip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#32BCAD" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                    <div class="pix-tip-text">Depois, é só fazer um Pix no app que você quiser.</div>
+                  </div>
+                  <div class="pix-tip-row">
+                    <div class="pix-tip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#32BCAD" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="m9 13 2 2 4-4" stroke-width="2"/></svg></div>
+                    <div class="pix-tip-text">Pronto! Agora só esperar seu pedido chegar.</div>
+                  </div>
+                </div>
+                <button class="rm-cta" onclick="simulateCheckout('pix','br')">FINALIZAR PEDIDO</button>
+                <div class="pix-footer-logo">
+                  <div style="text-align:center;">
+                    <div class="pix-logo-mark">
+                      <svg width="22" height="22" viewBox="0 0 32 32"><path d="M9.7 11.5l-3.3 3.3a1.7 1.7 0 0 0 0 2.4l3.3 3.3 2.1-2.1-3.3-3.3 3.3-3.3-2.1-2.3zm12.6 0L20.2 13.6l3.3 3.3-3.3 3.3 2.1 2.1 3.3-3.3a1.7 1.7 0 0 0 0-2.4l-3.3-3.3zM16 5.2l-2.3 2.3-3.3 3.3 2.1 2.1 3.5-3.5 3.5 3.5 2.1-2.1L18.3 7.5 16 5.2zm0 14.5l-3.5-3.5-2.1 2.1 3.3 3.3 2.3 2.3 2.3-2.3 3.3-3.3-2.1-2.1L16 19.7z"/></svg>
+                      <span class="pix-logo-text">pix</span>
+                    </div>
+                    <div class="pix-logo-sub">powered by Banco Central</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cartão de crédito -->
+            <div class="pm-content" data-pm="credit">
+              <div class="rm-screen">
+                <div class="rm-title">CARTÃO DE CRÉDITO</div>
+                <div class="two-cards-toggle">
+                  <div class="tct-switch" onclick="this.classList.toggle('on')"></div>
+                  <span class="tct-label">PAGAR COM 2 CARTÕES</span>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">Número do cartão</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"></div>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">Nome impresso no cartão</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"></div>
+                </div>
+                <div class="rf-row">
+                  <div class="rf">
+                    <label class="rf-label">Vencimento (mês/ano)</label>
+                    <div class="rf-input-row"><input class="rf-input" type="text"></div>
+                  </div>
+                  <div class="rf">
+                    <label class="rf-label">CVV</label>
+                    <div class="rf-input-row"><input class="rf-input" type="password"><svg class="rf-help" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12.01" y2="16"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg></div>
+                  </div>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">Em quantas vezes quer pagar?</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"><svg class="rf-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg></div>
+                </div>
+                <div class="save-card-box">
+                  <svg class="save-card-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="18" cy="16" r="2.5" fill="currentColor" stroke="none"/><polyline points="17 16 17.7 16.7 19.2 15.2" stroke="white" stroke-width="1.2"/></svg>
+                  <div class="save-card-text">
+                    <strong>Salvar cartão para próximas compras</strong>
+                    Você poderá salvar até 3 cartões.<br>Somente será salvo o nome, o número do cartão e data de validade.
+                  </div>
+                  <div class="save-card-cb"></div>
+                </div>
+                <button class="rm-cta" onclick="simulateCheckout('credit','br')">FINALIZAR PEDIDO</button>
+              </div>
+            </div>
+
+            <!-- Meu Cartão -->
+            <div class="pm-content" data-pm="meu">
+              <div class="rm-screen">
+                <div class="rm-title">MEU CARTÃO</div>
+                <div class="rm-sub">Preencha o número do cartão para visualizar a quantidade de parcelas.</div>
+                <div class="rf">
+                  <label class="rf-label">Número do cartão</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"></div>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">Nome impresso no cartão</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"></div>
+                </div>
+                <div class="rf-row">
+                  <div class="rf">
+                    <label class="rf-label">Vencimento (mês/ano)</label>
+                    <div class="rf-input-row"><input class="rf-input" type="text"></div>
+                  </div>
+                  <div class="rf">
+                    <label class="rf-label">CVV</label>
+                    <div class="rf-input-row"><input class="rf-input" type="password"><svg class="rf-help" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12.01" y2="16"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg></div>
+                  </div>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">Quantidade de parcelas</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"><svg class="rf-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg></div>
+                </div>
+                <div class="save-card-box">
+                  <svg class="save-card-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="18" cy="16" r="2.5" fill="currentColor" stroke="none"/><polyline points="17 16 17.7 16.7 19.2 15.2" stroke="white" stroke-width="1.2"/></svg>
+                  <div class="save-card-text">
+                    <strong>Salvar cartão para próximas compras</strong>
+                    Você poderá salvar até 3 cartões.<br>Somente será salvo o nome, o número do cartão e data de validade.
+                  </div>
+                  <div class="save-card-cb"></div>
+                </div>
+                <button class="rm-cta" onclick="simulateCheckout('meu','br')">FINALIZAR PEDIDO</button>
+              </div>
+            </div>
+
+            <!-- Cartão-Presente -->
+            <div class="pm-content" data-pm="presente">
+              <div class="rm-screen">
+                <div class="rm-title">CARTÃO-PRESENTE</div>
+                <div class="rf">
+                  <label class="rf-label">Número do cartão</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"></div>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">Código de segurança</label>
+                  <div class="rf-input-row"><input class="rf-input" type="text"></div>
+                </div>
+                <button class="rm-cta" onclick="simulateCheckout('presente','br')">VALIDAR CARTÃO-PRESENTE</button>
+              </div>
+            </div>
+
+            <!-- Cartão Virtual de Débito Caixa -->
+            <div class="pm-content" data-pm="caixa">
+              <div class="rm-screen">
+                <div class="rm-title">CARTÃO VIRTUAL DE DÉBITO CAIXA</div>
+                <div class="rf">
+                  <label class="rf-label">número do cartão</label>
+                  <div class="rf-input-row">
+                    <svg class="rf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    <input class="rf-input" type="text">
+                  </div>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">nome impresso no cartão</label>
+                  <div class="rf-input-row">
+                    <svg class="rf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <input class="rf-input" type="text">
+                  </div>
+                </div>
+                <div class="rf-row">
+                  <div class="rf">
+                    <label class="rf-label">validade</label>
+                    <div class="rf-input-row">
+                      <svg class="rf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                      <input class="rf-input" type="text">
+                    </div>
+                  </div>
+                  <div class="rf">
+                    <label class="rf-label">cód. de segurança</label>
+                    <div class="rf-input-row">
+                      <svg class="rf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                      <input class="rf-input" type="password">
+                      <svg class="rf-help" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12.01" y2="16"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="rf">
+                  <label class="rf-label">&nbsp;</label>
+                  <div class="rf-input-row">
+                    <input class="rf-input" type="text" value="1x  de  R$ 537,01" readonly>
+                    <svg class="rf-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+                  </div>
+                </div>
+                <button class="rm-cta" onclick="simulateCheckout('caixa','br')">FINALIZAR PEDIDO</button>
+              </div>
+            </div>
+
+            <!-- Click to Pay -->
+            <div class="pm-content" data-pm="c2p">
+              <div class="rm-screen">
+                <div class="rm-title">CLICK TO PAY</div>
+                <div class="rm-sub">Use seu <strong>Click to Pay</strong> para pagar sua compra sem precisar consultar ou digitar os dados do seu cartão.</div>
+                <div class="rm-sub" style="margin-bottom:32px;">Antes de selecionar o cartão, escolha como quer parcelar.</div>
+                <div class="rf">
+                  <label class="rf-label">Em quantas vezes quer pagar?</label>
+                  <div class="rf-input-row">
+                    <input class="rf-input" type="text">
+                    <svg class="rf-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+                  </div>
+                </div>
+                <button class="rm-cta disabled" onclick="simulateCheckout('c2p','br')">FINALIZAR PEDIDO</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR BR -->
+      <div class="co-side">
+        <div class="side-secure">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Site Seguro
+        </div>
+        <div class="side-title">RESUMO DA COMPRA</div>
+        <div class="side-row"><span class="l">Subtotal</span><span class="v">R$ 633,80</span></div>
+        <div class="side-row"><span class="l">Cupom</span><span class="v" style="color:#999;">⊕</span></div>
+        <div class="side-row discount"><span class="l">Desconto</span><span class="v">R$ 96,79</span></div>
+        <div class="side-frete-block">
+          <div class="l">
+            <div class="l-strong">Frete</div>
+            <div class="l-sub">ENTREGA 1 DE 1</div>
+            <div class="l-sub">Normal</div>
+          </div>
+          <span class="side-gratis-badge">GRÁTIS</span>
+        </div>
+        <div class="side-total">
+          <span class="l">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/></svg>
+            Total
+          </span>
+          <span class="v">R$ 537,01</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===== AR ===== -->
+  <div class="ctry-view" data-c="AR">
+  <div class="checkout-frame">
+    <div class="checkout-inner">
+      <div class="co-main">
+        <div class="co-top">
+          <div class="co-top-logo"><img src="renner-logo.png" alt="Renner"></div>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-cell done s-light"><span class="checkmark">✓</span> IDENTIFICACIÓN</div>
+          <div class="step-cell done s-dark"><span class="checkmark">✓</span> ENVÍO</div>
+          <div class="step-cell active">PAGO</div>
+        </div>
+
+        <div class="pay-grid">
+          <div class="pay-recap">
+            <div class="pr-block">
+              <div class="pr-line">andyara.pedrosa@y.uno</div>
+              <div class="pr-line pr-strong">Andyara Pedrosa</div>
+              <div class="pr-line">+54 11 2222-2222</div>
+            </div>
+            <div class="pr-block">
+              <div class="pr-line pr-strong">Envío 1 de 1</div>
+              <div class="pr-line pr-strong">Normal</div>
+              <div class="pr-line pr-faint">A partir de <strong>4 días hábiles</strong></div>
+              <div class="pr-line pr-faint" style="margin-top:10px;">Av. Santa Fe 1234</div>
+              <div class="pr-line pr-faint">C1059 CABA</div>
+              <div class="pr-line pr-faint">Buenos Aires</div>
+            </div>
+            <a class="pr-alterar">Modificar</a>
+          </div>
+
+          <div class="pm-list" id="yuno-payment-form-ar">
+            <div class="pm-row" onclick="selectPM(this,'ar','credit')">
+              <div class="pm-row-icon"><div class="ico-credit"></div></div>
+              <div class="pm-row-name">Tarjeta de crédito</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'ar','mp')">
+              <div class="pm-row-icon"><span class="l-mp" style="padding:3px 6px;font-size:9px;">MP</span></div>
+              <div class="pm-row-name">Mercado Pago</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'ar','paypal')">
+              <div class="pm-row-icon"><span class="l-paypal-dark" style="font-size:12px;">P</span><span class="l-paypal-light" style="font-size:12px;">P</span></div>
+              <div class="pm-row-name">PayPal</div>
+            </div>
+          </div>
+
+          <div class="pm-stage">
+            <div class="yuno-annotation" style="margin-bottom:18px;">
+              <code>#yuno-payment-form</code> · <code>yuno.mountCheckoutLite()</code>
+            </div>
+            <div class="pm-placeholder">ELEGÍ TU FORMA DE PAGO</div>
+            <div class="pm-content" data-pm="credit">
+              <div class="card-form open">
+                <div class="cf-topbar"><div class="cf-topbar-left"><div class="cf-dot"></div>Yuno Secure Fields · iframe</div><div class="cf-topbar-right">yuno</div></div>
+                <div class="cf-body">
+                  <div class="ufi"><label class="ufi-label"><span class="req">*</span>número de tarjeta</label><div class="ufi-input-row"><input class="ufi-input" type="text" placeholder="0000 0000 0000 0000"></div></div>
+                  <div class="ufi-row">
+                    <div class="ufi"><label class="ufi-label"><span class="req">*</span>vencimiento</label><div class="ufi-input-row"><input class="ufi-input" type="text" placeholder="MM/AA"></div></div>
+                    <div class="ufi"><label class="ufi-label"><span class="req">*</span>cvv</label><div class="ufi-input-row"><input class="ufi-input" type="password" placeholder="•••"></div></div>
+                  </div>
+                  <div class="ufi"><label class="ufi-label"><span class="req">*</span>cuotas</label><div class="ufi-input-row"><select class="ufi-input" style="font-style:normal;"><option>12 cuotas de ARS 7.491 sin interés (CFT 0%)</option><option>6 cuotas de ARS 14.983 sin interés</option><option>1 pago de ARS 89.900</option></select></div></div>
+                  <div class="cf-pci">Encriptado por Yuno · PCI DSS Nivel 1</div>
+                </div>
+              </div>
+            </div>
+            <div class="pm-content" data-pm="mp">
+              <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Vas a ser redirigido a <strong style="color:var(--text);">Mercado Pago</strong> para pagar con saldo o tarjeta de tu cuenta.</div>
+            </div>
+            <div class="pm-content" data-pm="paypal">
+              <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Pagá con tu cuenta <strong style="color:var(--text);">PayPal</strong>. Se abrirá una ventana segura para confirmar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="co-side">
+        <div class="side-secure">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Sitio Seguro
+        </div>
+        <div class="side-title">RESUMEN DE LA COMPRA</div>
+        <div class="side-row"><span class="l">Subtotal</span><span class="v">ARS 89.900</span></div>
+        <div class="side-row"><span class="l">Cupón</span><span class="v" style="color:#999;">⊕</span></div>
+        <div class="side-frete-block">
+          <div class="l">
+            <div class="l-strong">Envío</div>
+            <div class="l-sub">ENVÍO 1 DE 1</div>
+            <div class="l-sub">Normal</div>
+          </div>
+          <span class="side-gratis-badge">GRATIS</span>
+        </div>
+        <div class="side-total">
+          <span class="l">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/></svg>
+            Total
+          </span>
+          <span class="v">ARS 89.900</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===== UY ===== -->
+  <div class="ctry-view" data-c="UY">
+  <div class="checkout-frame">
+    <div class="checkout-inner">
+      <div class="co-main">
+        <div class="co-top">
+          <div class="co-top-logo"><img src="renner-logo.png" alt="Renner"></div>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-cell done s-light"><span class="checkmark">✓</span> IDENTIFICACIÓN</div>
+          <div class="step-cell done s-dark"><span class="checkmark">✓</span> ENVÍO</div>
+          <div class="step-cell active">PAGO</div>
+        </div>
+
+        <div class="pay-grid">
+          <div class="pay-recap">
+            <div class="pr-block">
+              <div class="pr-line">andyara.pedrosa@y.uno</div>
+              <div class="pr-line pr-strong">Andyara Pedrosa</div>
+              <div class="pr-line">+598 2222-2222</div>
+            </div>
+            <div class="pr-block">
+              <div class="pr-line pr-strong">Envío 1 de 1</div>
+              <div class="pr-line pr-strong">Normal</div>
+              <div class="pr-line pr-faint">A partir de <strong>3 días hábiles</strong></div>
+              <div class="pr-line pr-faint" style="margin-top:10px;">18 de Julio 1234</div>
+              <div class="pr-line pr-faint">11200 Montevideo</div>
+              <div class="pr-line pr-faint">Uruguay</div>
+            </div>
+            <a class="pr-alterar">Modificar</a>
+          </div>
+
+          <div class="pm-list" id="yuno-payment-form-uy">
+            <div class="pm-row" onclick="selectPM(this,'uy','credit')">
+              <div class="pm-row-icon"><div class="ico-credit"></div></div>
+              <div class="pm-row-name">Tarjeta de crédito</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'uy','oca')">
+              <div class="pm-row-icon"><span class="l-oca" style="padding:3px 6px;">OCA</span></div>
+              <div class="pm-row-name">OCA</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'uy','mp')">
+              <div class="pm-row-icon"><span class="l-mp" style="padding:3px 6px;font-size:9px;">MP</span></div>
+              <div class="pm-row-name">Mercado Pago</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'uy','abitab')">
+              <div class="pm-row-icon"><span class="l-abitab" style="padding:3px 5px;">Abitab</span></div>
+              <div class="pm-row-name">Abitab / RedPagos</div>
+            </div>
+            <div class="pm-row" onclick="selectPM(this,'uy','paypal')">
+              <div class="pm-row-icon"><span class="l-paypal-dark" style="font-size:12px;">P</span><span class="l-paypal-light" style="font-size:12px;">P</span></div>
+              <div class="pm-row-name">PayPal</div>
+            </div>
+          </div>
+
+          <div class="pm-stage">
+            <div class="yuno-annotation" style="margin-bottom:18px;">
+              <code>#yuno-payment-form</code> · <code>yuno.mountCheckoutLite()</code>
+            </div>
+            <div class="pm-placeholder">ELEGÍ TU FORMA DE PAGO</div>
+            <div class="pm-content" data-pm="credit">
+              <div class="card-form open">
+                <div class="cf-topbar"><div class="cf-topbar-left"><div class="cf-dot"></div>Yuno Secure Fields · iframe</div><div class="cf-topbar-right">yuno</div></div>
+                <div class="cf-body">
+                  <div class="ufi"><label class="ufi-label"><span class="req">*</span>número de tarjeta</label><div class="ufi-input-row"><input class="ufi-input" type="text" placeholder="0000 0000 0000 0000"></div></div>
+                  <div class="ufi-row">
+                    <div class="ufi"><label class="ufi-label"><span class="req">*</span>vencimiento</label><div class="ufi-input-row"><input class="ufi-input" type="text" placeholder="MM/AA"></div></div>
+                    <div class="ufi"><label class="ufi-label"><span class="req">*</span>cvv</label><div class="ufi-input-row"><input class="ufi-input" type="password" placeholder="•••"></div></div>
+                  </div>
+                  <div class="cf-pci">Encriptado por Yuno · PCI DSS Nivel 1</div>
+                </div>
+              </div>
+            </div>
+            <div class="pm-content" data-pm="oca">
+              <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Pagá con tu tarjeta <strong style="color:var(--text);">OCA</strong> — red dominante en Uruguay, hasta 6 cuotas sin interés.</div>
+            </div>
+            <div class="pm-content" data-pm="mp">
+              <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Vas a ser redirigido a <strong style="color:var(--text);">Mercado Pago</strong>.</div>
+            </div>
+            <div class="pm-content" data-pm="abitab">
+              <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Pagá en efectivo en cualquier <strong style="color:var(--text);">Abitab o RedPagos</strong>. Te generamos un cupón con vencimiento en 3 días.</div>
+            </div>
+            <div class="pm-content" data-pm="paypal">
+              <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Pagá con tu cuenta <strong style="color:var(--text);">PayPal</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="co-side">
+        <div class="side-secure">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Sitio Seguro
+        </div>
+        <div class="side-title">RESUMEN DE LA COMPRA</div>
+        <div class="side-row"><span class="l">Subtotal</span><span class="v">UYU 21.500</span></div>
+        <div class="side-row"><span class="l">Cupón</span><span class="v" style="color:#999;">⊕</span></div>
+        <div class="side-frete-block">
+          <div class="l">
+            <div class="l-strong">Envío</div>
+            <div class="l-sub">ENVÍO 1 DE 1</div>
+            <div class="l-sub">Normal</div>
+          </div>
+          <span class="side-gratis-badge">GRATIS</span>
+        </div>
+        <div class="side-total">
+          <span class="l">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/></svg>
+            Total
+          </span>
+          <span class="v">UYU 21.500</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+</div>
+
+<!-- ============ RENNER FOOTER (mini) ============ -->
+<div class="site-footer">
+  <div class="footer-stores">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Nossas Lojas
+  </div>
+  <div class="footer-news">
+    <span class="footer-news-label">Receba ofertas e novidades por e-mail</span>
+    <select class="footer-interest-select"><option>Interesse</option></select>
+    <input class="footer-email-input" type="email" value="andyara.pedrosa@y.uno">
+  </div>
+  <button class="footer-cta">CADASTRAR</button>
+</div>
+
+<!-- ============ CHECKOUT OVERLAYS ============ -->
+<div class="checkout-overlay" id="overlay-processing">
+  <div class="overlay-card">
+    <div class="overlay-spinner"></div>
+    <div class="overlay-title">Processando pagamento</div>
+    <div class="overlay-sub">Aguarde enquanto a Yuno orquestra o pagamento<br>com o adquirente selecionado…</div>
+  </div>
+</div>
+
+<div class="checkout-overlay" id="overlay-3ds">
+  <div class="tds-card">
+    <div class="tds-bank-row">
+      <span class="tds-bank-name">Itaú</span>
+      <span class="tds-3ds-badge">3D Secure</span>
+    </div>
+    <div class="tds-title">Verificação de segurança</div>
+    <p class="tds-msg">Seu banco solicita confirmar sua identidade para autorizar o pagamento de <strong>R$ 537,01</strong> na Lojas Renner.</p>
+    <div class="tds-hint">Código de 6 dígitos enviado ao número final <strong>••34</strong></div>
+    <div class="tds-otp-row">
+      <input class="tds-otp" maxlength="1" inputmode="numeric">
+      <input class="tds-otp" maxlength="1" inputmode="numeric">
+      <input class="tds-otp" maxlength="1" inputmode="numeric">
+      <input class="tds-otp" maxlength="1" inputmode="numeric">
+      <input class="tds-otp" maxlength="1" inputmode="numeric">
+      <input class="tds-otp" maxlength="1" inputmode="numeric">
+    </div>
+    <button class="tds-verify-btn" onclick="finishCheckout()">Verificar</button>
+  </div>
+</div>
+
+<div class="checkout-overlay" id="overlay-pix">
+  <div class="pix-overlay-card">
+    <div class="pix-overlay-qr"></div>
+    <div class="pix-overlay-amount">R$ 537,01</div>
+    <div class="pix-overlay-counter">Aguardando pagamento · 14:59</div>
+    <div style="margin-top:18px;font-size:12px;color:var(--text-soft);line-height:1.55;">
+      Abra o app do seu banco, escolha pagar com PIX e escaneie o QR Code.<br>
+      Aprovação em segundos.
+    </div>
+    <button class="success-cta" style="margin-top:20px;background:var(--text);" onclick="finishCheckout()">SIMULAR PIX PAGO</button>
+  </div>
+</div>
+
+<div class="checkout-overlay" id="overlay-success">
+  <div class="success-card">
+    <div class="success-glow">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <div class="success-title">Pedido confirmado!</div>
+    <div class="success-sub">Em instantes você receberá um e-mail<br>com a confirmação e o código de rastreio.</div>
+    <div class="success-order">
+      <div class="success-order-row"><span class="l">Pedido</span><span class="v">#REN-20260522-7723</span></div>
+      <div class="success-order-row"><span class="l">Total pago</span><span class="v" style="color:#16A34A;">R$ 537,01</span></div>
+      <div class="success-order-row"><span class="l">Entrega</span><span class="v">3-5 dias úteis</span></div>
+      <div class="success-order-row"><span class="l">Forma</span><span class="v" id="success-method">Cartão de crédito</span></div>
+    </div>
+    <button class="success-cta" onclick="closeOverlay()">CONTINUAR COMPRANDO</button>
+  </div>
+</div>
+
+<!-- ============ RECOMMENDATIONS SECTION ============ -->
+<div class="rec-section">
+  <div class="rec-header">
+    <span class="rec-label"><span style="width:5px;height:5px;border-radius:50%;background:#E2001A;"></span>POR QUE YUNO</span>
+    <h2 class="rec-title">Um checkout pronto para <em>escalar</em></h2>
+    <p class="rec-sub">A plataforma Yuno entrega multi-adquirência, orquestração de APMs e UX moderna em uma única integração — SDK Lite, Dashboard e webhooks trabalhando juntos para acelerar conversão e time-to-market.</p>
+  </div>
+
+  <div class="rec-grid">
+
+    <div class="rec-card">
+      <div class="rec-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      </div>
+      <div class="rec-card-title">Multi-adquirência com roteamento dinâmico</div>
+      <div class="rec-card-detail">Configure múltiplos adquirentes (Cielo, Rede, Stone, Adyen…) e regras de roteamento por BIN, valor, MCC ou janela de tempo. Failover automático garante que uma instabilidade pontual não comprometa a conversão.</div>
+      <a class="rec-doc-link" href="https://docs.y.uno/docs/routing" target="_blank">docs.y.uno · routing</a>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>
+      </div>
+      <div class="rec-card-title">APMs e provedores via Dashboard, zero deploy</div>
+      <div class="rec-card-detail">Adicione um novo método ou provedor no Dashboard Yuno e o SDK Lite passa a ofertá-lo na próxima sessão de checkout. PIX, wallets, BNPL e novos adquirentes entram em produção sem fila de release.</div>
+      <a class="rec-doc-link" href="https://docs.y.uno/docs/payment-methods" target="_blank">docs.y.uno · payment-methods</a>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><line x1="14" y1="17" x2="21" y2="17"/><line x1="17" y1="14" x2="17" y2="21"/></svg>
+      </div>
+      <div class="rec-card-title">PIX nativo com auto-aprovação por webhook</div>
+      <div class="rec-card-detail">O SDK Lite monta o QR Code diretamente em <code>#yuno-payment-form</code>. Webhook server-to-server confirma o pagamento em segundos — UX premium para o público mobile sem código adicional no front-end.</div>
+      <a class="rec-doc-link" href="https://docs.y.uno/docs/pix" target="_blank">docs.y.uno · pix</a>
+    </div>
+
+    <div class="rec-card">
+      <div class="rec-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><path d="M12 16v2"/></svg>
+      </div>
+      <div class="rec-card-title">3DS e parcelamento orquestrados</div>
+      <div class="rec-card-detail">Configure 3DS por BIN, valor ou país (frictionless, MIT, exempções PSD2). Smart routing escolhe a rota com melhor taxa de aprovação. Parcelamento sem juros configurável por adquirente, com ou sem o Cartão Renner.</div>
+      <a class="rec-doc-link" href="https://docs.y.uno/docs/3ds-orchestration" target="_blank">docs.y.uno · 3ds-orchestration</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ WALKTHROUGH SECTION (light theme) ============ -->
+<div class="wt-section">
+  <div class="wt-header">
+    <span class="wt-label"><span style="width:5px;height:5px;border-radius:50%;background:#E2001A;"></span>10 STEPS · PAYMENT WITHOUT ENROLLMENT</span>
+    <h2 class="wt-title">Como funciona o <em>Yuno SDK Lite</em> por dentro</h2>
+    <p class="wt-sub">Cada etapa do checkout acima é descrita aqui — request, response, e o que muda no frontend Renner versus o que a Yuno orquestra.</p>
+  </div>
+
+  <div class="wt-body">
+    <div class="wt-trail" id="wt-trail"></div>
+    <div class="wt-card" id="wt-card"></div>
+    <div class="wt-controls">
+      <button class="wt-nav-btn" id="wt-prev" onclick="wtNav(-1)">← ANTERIOR</button>
+      <span class="wt-counter" id="wt-counter">Step 1 of 10</span>
+      <button class="wt-nav-btn" id="wt-next" onclick="wtNav(1)">PRÓXIMO →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// COUNTRY TAB SWITCHING
+// ============================================================
+function switchCountry(c) {
+  document.querySelectorAll('.ct-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.ct-tab[data-country="' + c + '"]').classList.add('active');
+  document.querySelectorAll('.ctry-view').forEach(v => v.classList.remove('active'));
+  document.querySelector('.ctry-view[data-c="' + c + '"]').classList.add('active');
+  window.scrollTo({ top: document.querySelector('.country-tabs').offsetTop - 20, behavior: 'smooth' });
+}
+
+// ============================================================
+// PAYMENT METHOD SELECTION
+// ============================================================
+function selectMethod(el, type) {
+  var view = el.closest('.ctry-view');
+  view.querySelectorAll('.pm-tile').forEach(t => t.classList.remove('selected'));
+  view.querySelectorAll('.card-form').forEach(f => f.classList.remove('open'));
+  el.classList.add('selected');
+}
+function toggleCard(el) {
+  var view = el.closest('.ctry-view');
+  view.querySelectorAll('.pm-tile').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+  var form = el.parentElement.querySelector('.card-form');
+  view.querySelectorAll('.card-form').forEach(f => { if (f !== form) f.classList.remove('open'); });
+  if (form) form.classList.add('open');
+}
+
+// ============================================================
+// ITERATIVE CHECKOUT FLOW (simulates Yuno SDK Lite)
+// ============================================================
+var currentMethod = null;
+
+function simulateCheckout(method, country) {
+  currentMethod = method;
+  var methodNames = {
+    renner: 'Cartão Renner', credit: 'Cartão de crédito', meu: 'Meu Cartão',
+    presente: 'Cartão-Presente', caixa: 'Cartão Virtual Caixa', c2p: 'Click to Pay',
+    pix: 'PIX', mp: 'Mercado Pago', paypal: 'PayPal', abitab: 'Abitab', oca: 'OCA'
+  };
+  document.getElementById('success-method').textContent = methodNames[method] || method;
+
+  // Step 1: processing overlay
+  showOverlay('overlay-processing');
+
+  setTimeout(function() {
+    hideAllOverlays();
+    // Step 2: branch per method
+    if (method === 'pix') {
+      showOverlay('overlay-pix');
+    } else if (method === 'renner' || method === 'credit' || method === 'meu' || method === 'caixa') {
+      // Card methods → 3DS
+      showOverlay('overlay-3ds');
+      // Pre-fill OTP automatically for demo
+      var otps = document.querySelectorAll('#overlay-3ds .tds-otp');
+      otps.forEach(function(o, i) {
+        setTimeout(function() {
+          o.value = String(Math.floor(Math.random()*10));
+          o.classList.add('filled');
+        }, 300 + i * 150);
+      });
+    } else {
+      // Other methods → direct success
+      showOverlay('overlay-success');
+    }
+  }, 1300);
+}
+
+function finishCheckout() {
+  hideAllOverlays();
+  setTimeout(function() {
+    showOverlay('overlay-processing');
+    setTimeout(function() {
+      hideAllOverlays();
+      showOverlay('overlay-success');
+    }, 1000);
+  }, 100);
+}
+
+function showOverlay(id) {
+  document.getElementById(id).classList.add('show');
+}
+function hideAllOverlays() {
+  document.querySelectorAll('.checkout-overlay').forEach(function(o) {
+    o.classList.remove('show');
+  });
+}
+function closeOverlay() {
+  hideAllOverlays();
+  // Reset method selection
+  document.querySelectorAll('.pm-row').forEach(r => r.classList.remove('active'));
+  document.querySelectorAll('.pm-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.pm-placeholder').forEach(p => p.style.display = '');
+}
+
+// 3-col layout: select method row, show corresponding content in center stage
+function selectPM(rowEl, country, pmKey) {
+  var view = rowEl.closest('.ctry-view');
+  view.querySelectorAll('.pm-row').forEach(r => r.classList.remove('active'));
+  rowEl.classList.add('active');
+
+  // Hide placeholder + all content panels
+  var stage = view.querySelector('.pm-stage');
+  if (!stage) return;
+  var placeholder = stage.querySelector('.pm-placeholder');
+  if (placeholder) placeholder.style.display = 'none';
+  stage.querySelectorAll('.pm-content').forEach(c => c.classList.remove('active'));
+
+  // Show selected
+  var target = stage.querySelector('.pm-content[data-pm="' + pmKey + '"]');
+  if (target) target.classList.add('active');
+}
+
+// ============================================================
+// WALKTHROUGH (10 steps)
+// ============================================================
+var STEPS = [
+  { num: 1, layer: 'Merchant Server', lc: '#06B6D4', title: 'Criar Cliente',
+    desc: 'Antes do checkout, o servidor da Renner cria um <strong>perfil de cliente</strong> na Yuno com os dados que a Andyara informou na etapa de identificação (nome, sobrenome, e-mail, CPF, país). Isso habilita cartões salvos, tokenização e experiência personalizada.',
+    method: 'POST', ep: '/v1/customers',
+    code: 'curl --request POST \\\n  --url https://api-sandbox.y.uno/v1/customers \\\n  --header \'Content-Type: application/json\' \\\n  --header \'public-api-key: pk_sandbox_...\' \\\n  --header \'private-secret-key: sk_sandbox_...\' \\\n  --data \'{\n    <span class="p">"merchant_customer_id"</span>: <span class="s">"renner_andyara_001"</span>,\n    <span class="p">"first_name"</span>: <span class="s">"Andyara"</span>,\n    <span class="p">"last_name"</span>: <span class="s">"Pedrosa"</span>,\n    <span class="p">"email"</span>: <span class="s">"andyara.pedrosa@y.uno"</span>,\n    <span class="p">"country"</span>: <span class="s">"BR"</span>\n  }\'' },
+  { num: 2, layer: 'Merchant Server', lc: '#06B6D4', title: 'Criar Sessão de Checkout',
+    desc: 'A Renner solicita uma <strong>sessão de checkout</strong> à Yuno, vinculando o pedido, o valor e o cliente. Yuno devolve um token de sessão para inicializar o SDK no cliente.',
+    method: 'POST', ep: '/v1/checkout/sessions',
+    code: 'curl --request POST \\\n  --url https://api-sandbox.y.uno/v1/checkout/sessions \\\n  --data \'{\n    <span class="p">"merchant_order_id"</span>: <span class="s">"REN-20260522-7723"</span>,\n    <span class="p">"payment_description"</span>: <span class="s">"Kerastase Densifique Densite Kit"</span>,\n    <span class="p">"country"</span>: <span class="s">"BR"</span>,\n    <span class="p">"amount"</span>: { <span class="p">"currency"</span>: <span class="s">"BRL"</span>, <span class="p">"value"</span>: <span class="n">53701</span> },\n    <span class="p">"customer_id"</span>: <span class="s">"fa1e910d-73e6-4e06-b24b-91fe85c69a21"</span>\n  }\'' },
+  { num: 3, layer: 'Merchant Server', lc: '#06B6D4', title: 'Listar Formas de Pagamento',
+    desc: 'O servidor consulta à Yuno as <strong>formas de pagamento disponíveis</strong> para a sessão (país, moeda, conta, regras de roteamento). Essa lista define quais métodos a Renner exibe na UI e quais o SDK pode montar via <strong>mountCheckoutLite({ paymentMethodType })</strong>.',
+    method: 'GET', ep: '/v1/checkout/sessions/{checkout_session}/payment-methods',
+    code: 'curl --request GET \\\n  --url "https://api-sandbox.y.uno/v1/checkout/sessions/cs_xY9q.../payment-methods" \\\n  --header \'public-api-key: pk_sandbox_...\' \\\n  --header \'private-secret-key: sk_sandbox_...\'' },
+  { num: 4, layer: 'Yuno SDK', lc: '#E2001A', title: 'Inicializar SDK + mountCheckoutLite()',
+    desc: 'O cliente inicializa o SDK com a sessão. Em seguida, chama <strong>mountCheckoutLite()</strong> indicando o <code>paymentMethodType</code> a renderizar em <code>#yuno-payment-form</code>.',
+    method: 'SDK', ep: 'Yuno.initialize() · startCheckout() · mountCheckoutLite()',
+    code: '<span class="k">const</span> yuno = <span class="f">Yuno.initialize</span>(<span class="s">\'pk_sandbox_...\'</span>)\n\nyuno.<span class="f">startCheckout</span>({\n  checkoutSession,\n  <span class="p">countryCode</span>: <span class="s">\'BR\'</span>,\n  <span class="p">language</span>: <span class="s">\'pt\'</span>,\n  <span class="p">showPayButton</span>: <span class="k">false</span>,\n  <span class="p">renderMode</span>: {\n    <span class="p">type</span>: <span class="s">\'element\'</span>,\n    <span class="p">elementSelector</span>: {\n      <span class="p">apmForm</span>: <span class="s">\'#yuno-payment-form\'</span>,\n      <span class="p">actionForm</span>: <span class="s">\'#yuno-action-form\'</span>\n    }\n  },\n  <span class="p">card</span>: { <span class="p">type</span>: <span class="s">\'extends\'</span>, <span class="p">cardSaveEnable</span>: <span class="k">true</span> },\n  <span class="k">async</span> <span class="f">yunoCreatePayment</span>(oneTimeToken) { <span class="c">/* Step 6 */</span> },\n  <span class="f">yunoPaymentResult</span>(data) { <span class="c">/* Step 10 */</span> }\n})\n\n<span class="k">await</span> yuno.<span class="f">mountCheckoutLite</span>({ <span class="p">paymentMethodType</span>: <span class="s">\'CARD\'</span> })' },
+  { num: 5, layer: 'Merchant Client', lc: '#D97706', title: 'Usuário Seleciona Forma de Pagamento',
+    desc: 'A Andyara escolhe um método na UI da Renner. Quando ela clica em PIX/Cartão/Mercado Pago, o frontend monta o formulário Lite daquele método e habilita o botão de finalizar compra.',
+    method: 'UI', ep: 'Seleção na UI + mountCheckoutLite(paymentMethodType)',
+    code: '<span class="k">async</span> <span class="f">function</span> <span class="f">onPaymentMethodSelected</span>(methodType) {\n  console.<span class="f">log</span>(<span class="s">\'[Renner] Método:\'</span>, methodType)\n\n  <span class="k">await</span> yuno.<span class="f">mountCheckoutLite</span>({ <span class="p">paymentMethodType</span>: methodType })\n  <span class="f">updatePayButton</span>(<span class="k">true</span>)\n}\n\ndocument.<span class="f">getElementById</span>(<span class="s">\'btn-card\'</span>)\n  .<span class="f">addEventListener</span>(<span class="s">\'click\'</span>, () => <span class="f">onPaymentMethodSelected</span>(<span class="s">\'CARD\'</span>))\n\ndocument.<span class="f">getElementById</span>(<span class="s">\'btn-pix\'</span>)\n  .<span class="f">addEventListener</span>(<span class="s">\'click\'</span>, () => <span class="f">onPaymentMethodSelected</span>(<span class="s">\'PIX\'</span>))' },
+  { num: 6, layer: 'Yuno SDK', lc: '#E2001A', title: 'Obtém One Time Token',
+    desc: 'O SDK tokeniza os dados de cartão de forma segura e devolve um <strong>token de uso único (OTT)</strong> via callback <strong>yunoCreatePayment</strong>. O token é opaco para a Renner e válido para uma única chamada a POST /v1/payments.',
+    method: 'SDK', ep: 'submitOneTimeTokenForm() → yunoCreatePayment()',
+    code: 'document.<span class="f">getElementById</span>(<span class="s">\'btn-pay\'</span>)\n  .<span class="f">addEventListener</span>(<span class="s">\'click\'</span>, () => {\n    yuno.<span class="f">submitOneTimeTokenForm</span>()\n  })\n\n<span class="k">async</span> <span class="f">yunoCreatePayment</span>(oneTimeToken) {\n  <span class="c">// token opaco de uso único, válido para 1 chamada</span>\n  <span class="k">await</span> <span class="f">createPaymentOnServer</span>(oneTimeToken)\n}' },
+  { num: 7, layer: 'Merchant Server', lc: '#06B6D4', title: 'Criar Pagamento',
+    desc: 'O servidor da Renner usa o <strong>One Time Token</strong> para chamar a API de pagamentos. Yuno orquestra com o provedor selecionado (Cielo, Rede, Stripe, etc).',
+    method: 'POST', ep: '/v1/payments',
+    code: 'curl --request POST \\\n  --url https://api-sandbox.y.uno/v1/payments \\\n  --header \'X-Idempotency-Key: ...\' \\\n  --data \'{\n    <span class="p">"merchant_order_id"</span>: <span class="s">"REN-20260522-7723"</span>,\n    <span class="p">"country"</span>: <span class="s">"BR"</span>,\n    <span class="p">"amount"</span>: { <span class="p">"currency"</span>: <span class="s">"BRL"</span>, <span class="p">"value"</span>: <span class="n">53701</span> },\n    <span class="p">"customer_payer"</span>: { <span class="p">"id"</span>: <span class="s">"fa1e910d-..."</span> },\n    <span class="p">"checkout"</span>: { <span class="p">"session"</span>: <span class="s">"cs_xY9q..."</span> },\n    <span class="p">"workflow"</span>: <span class="s">"SDK_CHECKOUT"</span>,\n    <span class="p">"payment_method"</span>: { <span class="p">"type"</span>: <span class="s">"CARD"</span>, <span class="p">"token"</span>: <span class="s">"<oneTimeToken>"</span> }\n  }\'' },
+  { num: 8, layer: 'Yuno SDK', lc: '#E2001A', title: 'Continuar Fluxo com o SDK',
+    desc: 'Se o pagamento exigir 3DS / OTP / redirect, o backend retorna <code>checkout.sdk_action_required: true</code>. O frontend chama <strong>yuno.continuePayment()</strong> e o SDK renderiza a tela de ação em <code>#yuno-action-form</code>.',
+    method: 'SDK', ep: 'yuno.continuePayment()',
+    code: '<span class="k">async</span> <span class="f">yunoCreatePayment</span>(oneTimeToken) {\n  <span class="k">const</span> payment = <span class="k">await</span> <span class="f">createPaymentOnServer</span>(oneTimeToken)\n\n  <span class="k">if</span> (payment.checkout?.<span class="p">sdk_action_required</span>) {\n    yuno.<span class="f">continuePayment</span>({ <span class="p">showPaymentStatus</span>: <span class="k">false</span> })\n  }\n}' },
+  { num: 9, layer: 'Payment Provider', lc: '#059669', title: 'Desafio 3DS no Provedor',
+    desc: 'O banco emissor (Itaú, por ex.) apresenta um <strong>desafio 3D Secure</strong> — OTP, app push, biometria. A tela é renderizada dentro do container de ações do SDK e gerenciada pelo emissor. <strong>A Renner não escreve código para essa view.</strong>',
+    method: 'SDK', ep: '#yuno-action-form ← iframe 3DS injetado pelo SDK',
+    code: '<span class="c">// O iframe 3DS é injetado automaticamente pelo SDK</span>\n<span class="c">// dentro de #yuno-action-form. A Renner não implementa</span>\n<span class="c">// nenhuma lógica específica de 3DS/OTP.</span>\n\n<span class="c">// Yuno SDK suporta:</span>\n<span class="c">// ✓ EMV 3DS v2 (frictionless + challenge)</span>\n<span class="c">// ✓ 3DS v1 (fallback legacy)</span>\n<span class="c">// ✓ OTP nativo do provedor</span>\n<span class="c">// ✓ Fluxos baseados em redirect</span>' },
+  { num: 10, layer: 'Merchant Client', lc: '#D97706', title: 'Mostrar Resultado do Pagamento',
+    desc: 'Yuno entrega o status final via <strong>webhook</strong> (server-to-server) e callback <strong>yunoPaymentResult</strong> (cliente). A Renner renderiza a tela de pedido confirmado.',
+    method: 'CB', ep: 'yunoPaymentResult + POST webhook',
+    code: '<span class="f">yunoPaymentResult</span>(data) {\n  <span class="k">const</span> { status } = data\n  <span class="c">// READY_TO_PAY | CREATED | SUCCEEDED | REJECTED</span>\n  <span class="c">// | CANCELLED | ERROR | DECLINED | PENDING | etc.</span>\n\n  <span class="k">if</span> (status === <span class="s">\'SUCCEEDED\'</span>) {\n    router.<span class="f">push</span>(<span class="s">\'/pedido-confirmado\'</span>)\n  } <span class="k">else</span> {\n    <span class="f">showErrorModal</span>(status)\n  }\n}' }
+];
+
+var WT_RESPONSES = [
+  { badge: 'ok', status: '201 Created', time: '213ms', size: '0.6 kb',
+    code: '{\n  <span class="p">"id"</span>: <span class="s">"fa1e910d-73e6-4e06-b24b-91fe85c69a21"</span>,\n  <span class="p">"merchant_customer_id"</span>: <span class="s">"renner_andyara_001"</span>,\n  <span class="p">"first_name"</span>: <span class="s">"Andyara"</span>,\n  <span class="p">"last_name"</span>: <span class="s">"Pedrosa"</span>,\n  <span class="p">"email"</span>: <span class="s">"andyara.pedrosa@y.uno"</span>,\n  <span class="p">"country"</span>: <span class="s">"BR"</span>,\n  <span class="p">"created_at"</span>: <span class="s">"2026-05-22T19:42:11.203Z"</span>\n}' },
+  { badge: 'ok', status: '201 Created', time: '187ms', size: '0.4 kb',
+    code: '{\n  <span class="p">"checkout_session"</span>: <span class="s">"cs_xY9qLm3R7pNk8vHb2dWe5fZa"</span>,\n  <span class="p">"status"</span>: <span class="s">"CREATED"</span>,\n  <span class="p">"amount"</span>: { <span class="p">"currency"</span>: <span class="s">"BRL"</span>, <span class="p">"value"</span>: <span class="n">53701</span> },\n  <span class="p">"merchant_order_id"</span>: <span class="s">"REN-20260522-7723"</span>,\n  <span class="p">"expires_at"</span>: <span class="s">"2026-05-22T20:42:11.203Z"</span>\n}' },
+  { badge: 'ok', status: '200 OK', time: '94ms', size: '1.1 kb',
+    code: '{\n  <span class="p">"payment_methods"</span>: [\n    { <span class="p">"type"</span>: <span class="s">"PIX"</span>,        <span class="p">"name"</span>: <span class="s">"PIX"</span>            },\n    { <span class="p">"type"</span>: <span class="s">"CARD"</span>,       <span class="p">"name"</span>: <span class="s">"Cartão"</span>         },\n    { <span class="p">"type"</span>: <span class="s">"MERCADO_PAGO"</span>, <span class="p">"name"</span>: <span class="s">"Mercado Pago"</span>  },\n    { <span class="p">"type"</span>: <span class="s">"BOLETO"</span>,     <span class="p">"name"</span>: <span class="s">"Boleto"</span>         },\n    { <span class="p">"type"</span>: <span class="s">"PAYPAL"</span>,     <span class="p">"name"</span>: <span class="s">"PayPal"</span>         }\n  ]\n}' },
+  { badge: 'sdk', status: 'SDK Mounted', time: '', size: '',
+    code: '<span class="c">// mountCheckoutLite({ paymentMethodType }) retorna uma promise</span>\n<span class="c">// que resolve quando o formulário daquele método está pronto.</span>\n\n<span class="c">// Ex (CARD):</span>\n<span class="c">// ┌─ #yuno-payment-form ────────────────────┐</span>\n<span class="c">// │  [Número do cartão                    ] │</span>\n<span class="c">// │  [MM/AA]          [CVV]                 │</span>\n<span class="c">// │  [Nome no cartão                      ] │</span>\n<span class="c">// │  [Parcelas ▾]                           │</span>\n<span class="c">// └─────────────────────────────────────────┘</span>' },
+  { badge: 'sdk', status: 'SDK Mounted', time: '', size: '',
+    code: '<span class="c">// onPaymentMethodSelected(\'PIX\') chamado pela UI</span>\n<span class="c">// → mountCheckoutLite({ paymentMethodType: \'PIX\' })</span>\n<span class="c">// → QR Code Pix renderizado em #yuno-payment-form</span>\n\n<span class="c">// Botão "Finalizar Compra" habilitado ✓</span>' },
+  { badge: 'sdk', status: 'SDK Callback', time: '', size: '',
+    code: '<span class="c">// yunoCreatePayment(oneTimeToken)</span>\n<span class="c">// Token opaco de uso único (ilustrativo):</span>\n\n<span class="s">"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9</span>\n<span class="s"> .eyJzdWIiOiJjdXN0X2JyXzI5ZjNhOGUxYzRi</span>\n<span class="s">  N2QyIiwicG10IjoiQ0FSRCIsImV4cCI6MTc0N</span>\n<span class="s">  TI3MDU5M30.RSASHA256_sig_omitted..."</span>' },
+  { badge: 'ok', status: '201 Created', time: '341ms', size: '0.7 kb',
+    code: '{\n  <span class="p">"id"</span>: <span class="s">"pay_4dF8kL9mRq2wXn7c"</span>,\n  <span class="p">"status"</span>: <span class="s">"PENDING"</span>,\n  <span class="p">"merchant_order_id"</span>: <span class="s">"REN-20260522-7723"</span>,\n  <span class="p">"country"</span>: <span class="s">"BR"</span>,\n  <span class="p">"amount"</span>: { <span class="p">"currency"</span>: <span class="s">"BRL"</span>, <span class="p">"value"</span>: <span class="n">53701</span> },\n  <span class="p">"checkout"</span>: {\n    <span class="p">"session"</span>: <span class="s">"cs_xY9q..."</span>,\n    <span class="p">"sdk_action_required"</span>: <span class="k">true</span>\n  }\n}' },
+  { badge: 'sdk', status: 'SDK Event', time: '', size: '',
+    code: '{\n  <span class="p">"event"</span>: <span class="s">"ACTION_REQUIRED"</span>,\n  <span class="p">"type"</span>: <span class="s">"THREE_D_SECURE"</span>,\n  <span class="p">"action"</span>: <span class="s">"CHALLENGE"</span>,\n  <span class="p">"rendered_in"</span>: <span class="s">"#yuno-action-form"</span>,\n  <span class="p">"version"</span>: <span class="s">"EMV_3DS_2"</span>\n}' },
+  { badge: 'tds', status: '3DS Auth', time: '', size: '',
+    code: '{\n  <span class="p">"eci"</span>: <span class="s">"05"</span>,\n  <span class="p">"authenticated"</span>: <span class="k">true</span>,\n  <span class="p">"authentication_value"</span>: <span class="s">"AAIBBEVEcQAAAAAAAAAAAAAAAAA="</span>,\n  <span class="p">"ds_transaction_id"</span>: <span class="s">"97267598-FAE6-48F2-8083-C23433CBEFD4"</span>\n}' },
+  { badge: 'ok', status: '200 Approved', time: '', size: '',
+    code: '<span class="c">// yunoPaymentResult callback (client-side):</span>\n{ <span class="p">"status"</span>: <span class="s">"SUCCEEDED"</span> }\n\n<span class="c">// Webhook server-to-server:</span>\n{\n  <span class="p">"id"</span>: <span class="s">"pay_4dF8kL9mRq2wXn7c"</span>,\n  <span class="p">"status"</span>: <span class="s">"SUCCEEDED"</span>,\n  <span class="p">"sub_status"</span>: <span class="s">"APPROVED"</span>,\n  <span class="p">"merchant_order_id"</span>: <span class="s">"REN-20260522-7723"</span>,\n  <span class="p">"amount"</span>: { <span class="p">"currency"</span>: <span class="s">"BRL"</span>, <span class="p">"value"</span>: <span class="n">53701</span> },\n  <span class="p">"payment_method"</span>: { <span class="p">"type"</span>: <span class="s">"CARD"</span> }\n}' }
+];
+
+var cur = 0;
+
+function renderTrail() {
+  var html = '';
+  STEPS.forEach(function(s, i) {
+    var dc = i < cur ? 'done' : i === cur ? 'active' : '';
+    var lc = i < cur ? 'done' : '';
+    html += '<div class="wt-trail-dot ' + dc + '" onclick="wtGo(' + i + ')">' + s.num + '</div>';
+    if (i < STEPS.length - 1) html += '<div class="wt-trail-line ' + lc + '"></div>';
+  });
+  document.getElementById('wt-trail').innerHTML = html;
+}
+
+function renderCard() {
+  var s = STEPS[cur];
+  var r = WT_RESPONSES[cur];
+  document.getElementById('wt-card').innerHTML =
+    '<div class="wt-card-top">' +
+      '<div class="wt-step-circle" style="background:' + s.lc + '1A;color:' + s.lc + ';border:1.5px solid ' + s.lc + '44">' + s.num + '</div>' +
+      '<div class="wt-card-meta">' +
+        '<div class="wt-layer-pill" style="background:' + s.lc + '14;color:' + s.lc + ';border:1px solid ' + s.lc + '33">' +
+          '<div class="wt-layer-dot" style="background:' + s.lc + '"></div>' + s.layer +
+        '</div>' +
+        '<div class="wt-card-title">' + s.title + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="wt-card-desc">' + s.desc + '</div>' +
+    '<div class="wt-tabs-row">' +
+      '<button class="wt-tab on" id="wt-tab-0" onclick="wtTab(0)">Request</button>' +
+      '<button class="wt-tab" id="wt-tab-1" onclick="wtTab(1)">Response</button>' +
+    '</div>' +
+    '<div id="wt-pane-req" class="wt-code-block">' +
+      '<div class="wt-code-bar">' +
+        '<div class="wt-code-label"><div class="wt-code-dot" style="background:' + s.lc + '"></div>' + s.ep + '</div>' +
+        '<span class="wt-method ' + s.method + '">' + s.method + '</span>' +
+      '</div>' +
+      '<pre class="wt-code-pre">' + s.code + '</pre>' +
+    '</div>' +
+    '<div id="wt-pane-resp" style="display:none">' +
+      '<div class="wt-resp-bar">' +
+        '<span class="wt-resp-badge ' + r.badge + '">' + r.status + '</span>' +
+        (r.time ? '<span class="wt-resp-meta"><strong>' + r.time + '</strong> · ' + r.size + '</span>' : '') +
+      '</div>' +
+      '<pre class="wt-code-pre">' + r.code + '</pre>' +
+    '</div>';
+  document.getElementById('wt-counter').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
+  document.getElementById('wt-prev').disabled = cur === 0;
+  document.getElementById('wt-next').disabled = cur === STEPS.length - 1;
+}
+
+function wtGo(n) {
+  if (n < 0 || n >= STEPS.length) return;
+  cur = n;
+  renderTrail();
+  renderCard();
+}
+function wtNav(d) { wtGo(cur + d); }
+function wtTab(t) {
+  document.getElementById('wt-tab-0').classList.toggle('on', t === 0);
+  document.getElementById('wt-tab-1').classList.toggle('on', t === 1);
+  document.getElementById('wt-pane-req').style.display = t === 0 ? '' : 'none';
+  document.getElementById('wt-pane-resp').style.display = t === 1 ? '' : 'none';
+}
+
+renderTrail();
+renderCard();
+</script>
+
+</body>
+</html>

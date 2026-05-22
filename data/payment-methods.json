@@ -1,0 +1,169 @@
+{
+  "_comment": "Reusable payment-method tiles. Each entry: how to render the .pm-card row (logo HTML inline) + which countries it applies to. Logos are CSS-only when possible (no external assets). For unusual brand marks, use SVG inline.",
+  "_card_form_note": "When user clicks a CARD method, the .card-form block (Yuno Secure Fields simulation) expands inline below the tile. The card form HTML is the SAME for every demo — copy it verbatim from reference/cinepolis-index.html.",
+  "_pm_card_template": "<div class=\"pm-card\" onclick=\"...\"><div class=\"pm-card-left\"><div class=\"pm-card-name\">{{NAME}}</div><div class=\"pm-card-sub\">{{SUB}}</div></div><div class=\"pm-card-right\">{{LOGO_HTML}}</div></div>",
+  "methods": {
+    "CARD": {
+      "yuno_type": "CARD",
+      "display_name": { "es": "Tarjeta", "en": "Card", "pt": "Cartão" },
+      "sub": { "es": "Crédito o débito", "en": "Credit or debit", "pt": "Crédito ou débito" },
+      "logo_html": "<div class=\"pm-logos\"><div class=\"logo-visa\">VISA</div><div class=\"logo-mc\"><div class=\"mc1\"></div><div class=\"mc2\"></div></div><div class=\"logo-amex\">AMEX</div></div>",
+      "expandable": true,
+      "countries": "*"
+    },
+    "APPLE_PAY": {
+      "yuno_type": "APPLE_PAY",
+      "display_name": { "es": "Apple Pay", "en": "Apple Pay", "pt": "Apple Pay" },
+      "sub": { "es": "Pago rápido con Face ID", "en": "Fast pay with Face ID", "pt": "Pagamento rápido com Face ID" },
+      "logo_html": "<svg width=\"42\" height=\"18\" viewBox=\"0 0 42 18\" fill=\"white\"><path d=\"M5.5 4.5c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.7.9-.4.4-.7 1.1-.6 1.8.6.1 1.3-.3 1.7-.8zM6.1 5.5c-.9-.1-1.7.5-2.1.5-.5 0-1.1-.5-1.9-.5C1 5.5 0 6.3 0 7.9c0 1 .2 2 .5 2.6.3.7.7 1.5 1.3 1.5.5 0 .7-.4 1.4-.4.7 0 .8.4 1.4.4.6 0 1-.7 1.3-1.3.4-.7.5-1.4.5-1.5-.1 0-1-.4-1-1.6 0-1 .8-1.4.8-1.5-.4-.6-1.2-.6-1.5-.6h.4z\"/><path d=\"M11.5 4v8h1.4V9.5h1.8c1.7 0 2.9-1.2 2.9-2.8s-1.2-2.7-2.9-2.7h-3.2zm1.4 1.2h1.5c1.2 0 1.8.6 1.8 1.5 0 1-.7 1.5-1.8 1.5h-1.5V5.2zm6.7 6.9c.9 0 1.5-.4 1.9-.9v.8h1.3v-4c0-1.3-1-2.1-2.6-2.1-1.5 0-2.5.7-2.6 1.7h1.3c.1-.5.5-.8 1.3-.8.8 0 1.3.4 1.3 1.1v.5l-1.7.1c-1.6.1-2.4.7-2.4 1.8 0 1.1.8 1.8 2.2 1.8zm.4-1c-.7 0-1.2-.4-1.2-.9 0-.5.4-.9 1.3-.9l1.5-.1v.5c0 .8-.7 1.4-1.6 1.4zm5.1 3c1.4 0 2-.5 2.6-2.1l2.5-7h-1.4l-1.7 5.4-1.7-5.4h-1.4l2.4 6.8-.1.4c-.2.7-.6 1-1.3 1-.1 0-.4 0-.5-.1v1.1c.1.1.4.1.6.1z\"/></svg>",
+      "expandable": false,
+      "countries": ["MX","ES","BR","CO","PE","AR","US"]
+    },
+    "GOOGLE_PAY": {
+      "yuno_type": "GOOGLE_PAY",
+      "display_name": { "es": "Google Pay", "en": "Google Pay", "pt": "Google Pay" },
+      "sub": { "es": "Pago rápido con Google", "en": "Fast pay with Google", "pt": "Pagamento rápido com Google" },
+      "logo_html": "<svg width=\"42\" height=\"18\" viewBox=\"0 0 42 18\"><path fill=\"#4285F4\" d=\"M19 9.2v2.4h-1V5.8h2.1c.5 0 1 .2 1.4.5.4.4.5.8.5 1.3s-.2 1-.5 1.3c-.4.4-.8.5-1.4.5H19z\"/><path fill=\"#34A853\" d=\"M24 11.6c-.6 0-1.1-.2-1.5-.6-.4-.4-.6-1-.6-1.6s.2-1.2.6-1.6c.4-.4.9-.6 1.5-.6s1 .2 1.4.6c.4.4.6 1 .6 1.6s-.2 1.2-.6 1.6-.9.6-1.4.6z\"/><path fill=\"#FBBC04\" d=\"M30 11.6c-.4 0-.8-.1-1.1-.4-.3-.3-.4-.6-.4-1 0-.5.2-.8.5-1.1.3-.3.7-.4 1.2-.4.4 0 .7.1 1 .3v-.1c0-.3-.1-.5-.3-.7-.2-.2-.4-.3-.7-.3-.4 0-.7.2-1 .5l-.6-.5c.4-.5 1-.8 1.6-.8.7 0 1.2.2 1.5.5.4.3.5.7.5 1.3v2.6h-.9v-.5h-.1c-.3.5-.7.7-1.2.7z\"/><path fill=\"#EA4335\" d=\"M37.1 8.1l-2.3 5.4h-1l.9-2-1.6-3.4h1.1l1.1 2.5 1.1-2.5h.7z\"/></svg>",
+      "expandable": false,
+      "countries": ["IN","BR","MX","CO","PE","AR","US"]
+    },
+    "CLICK_TO_PAY": {
+      "yuno_type": "CLICK_TO_PAY",
+      "display_name": { "es": "Click to Pay", "en": "Click to Pay", "pt": "Click to Pay" },
+      "sub": { "es": "Compra rápida y segura", "en": "Fast secure checkout", "pt": "Compra rápida e segura" },
+      "logo_html": "<img src=\"c2p-logo.png\" style=\"height:18px;\" alt=\"Click to Pay\">",
+      "asset": "c2p-logo.png",
+      "expandable": false,
+      "countries": ["MX","BR","CO","PE","AR","US"]
+    },
+    "APLAZO": {
+      "yuno_type": "APLAZO",
+      "display_name": { "es": "Aplazo", "en": "Aplazo", "pt": "Aplazo" },
+      "sub": { "es": "Paga en 5 quincenas sin interés", "en": "Pay in 5 biweekly installments", "pt": "Parcele em 5 vezes" },
+      "logo_html": "<div class=\"logo-aplazo\"><span class=\"aplazo-wm\">aplazo</span></div>",
+      "expandable": false,
+      "countries": ["MX"]
+    },
+    "PAYPAL": {
+      "yuno_type": "PAYPAL",
+      "display_name": { "es": "PayPal", "en": "PayPal", "pt": "PayPal" },
+      "sub": { "es": "Pagar con cuenta PayPal", "en": "Pay with PayPal", "pt": "Pagar com PayPal" },
+      "logo_html": "<div class=\"logo-paypal\"><span class=\"pp-dark\">Pay</span><span class=\"pp-light\">Pal</span></div>",
+      "expandable": false,
+      "_note": "PayPal is NOT mounted via mountCheckoutLite — uses external buttons.",
+      "countries": ["MX","ES","BR","CO","PE","AR","US"]
+    },
+    "UPI": {
+      "yuno_type": "UPI",
+      "display_name": { "es": "UPI", "en": "UPI", "pt": "UPI" },
+      "sub": { "es": "Transferencia instantánea", "en": "Instant transfer", "pt": "Transferência instantânea" },
+      "logo_html": "<span class=\"upi-pill\">UPI</span>",
+      "expandable": false,
+      "countries": ["IN"]
+    },
+    "NET_BANKING": {
+      "yuno_type": "NET_BANKING",
+      "display_name": { "es": "Net Banking", "en": "Net Banking", "pt": "Net Banking" },
+      "sub": { "es": "Banca en línea", "en": "Online banking", "pt": "Internet banking" },
+      "logo_html": "<span style=\"font-size:11px;font-weight:700;color:rgba(255,255,255,.6);\">SBI · HDFC · ICICI</span>",
+      "expandable": false,
+      "countries": ["IN"]
+    },
+    "PAYTM": {
+      "yuno_type": "PAYTM",
+      "display_name": { "es": "Paytm", "en": "Paytm", "pt": "Paytm" },
+      "sub": { "es": "Wallet Paytm", "en": "Paytm wallet", "pt": "Carteira Paytm" },
+      "logo_html": "<span class=\"logo-paytm\">Paytm</span>",
+      "expandable": false,
+      "countries": ["IN"]
+    },
+    "BIZUM": {
+      "yuno_type": "BIZUM",
+      "display_name": { "es": "Bizum", "en": "Bizum", "pt": "Bizum" },
+      "sub": { "es": "Pago instantáneo", "en": "Instant payment", "pt": "Pagamento instantâneo" },
+      "logo_html": "<span class=\"logo-bizum\">Bizum</span>",
+      "expandable": false,
+      "countries": ["ES"]
+    },
+    "SEPA_DIRECT_DEBIT": {
+      "yuno_type": "SEPA_DIRECT_DEBIT",
+      "display_name": { "es": "SEPA Direct Debit", "en": "SEPA Direct Debit", "pt": "SEPA" },
+      "sub": { "es": "Domiciliación bancaria", "en": "Bank direct debit", "pt": "Débito bancário" },
+      "logo_html": "<span style=\"font-size:11px;font-weight:700;color:rgba(255,255,255,.6);\">SEPA</span>",
+      "expandable": false,
+      "countries": ["ES","DE","FR","IT","NL","BE","PT"]
+    },
+    "KLARNA": {
+      "yuno_type": "KLARNA",
+      "display_name": { "es": "Klarna", "en": "Klarna", "pt": "Klarna" },
+      "sub": { "es": "Compra ahora, paga después", "en": "Buy now, pay later", "pt": "Compre agora, pague depois" },
+      "logo_html": "<span class=\"logo-klarna\">Klarna</span>",
+      "expandable": false,
+      "countries": ["ES","DE","SE","NO","FI"]
+    },
+    "SEQURA": {
+      "yuno_type": "SEQURA",
+      "display_name": { "es": "SeQura", "en": "SeQura", "pt": "SeQura" },
+      "sub": { "es": "Compra a plazos", "en": "Pay in installments", "pt": "Parcele" },
+      "logo_html": "<span class=\"logo-sequra\">seQura</span>",
+      "expandable": false,
+      "countries": ["ES"]
+    },
+    "PIX": {
+      "yuno_type": "PIX",
+      "display_name": { "es": "PIX", "en": "PIX", "pt": "PIX" },
+      "sub": { "es": "Transferencia instantánea", "en": "Instant transfer", "pt": "Transferência instantânea" },
+      "logo_html": "<span style=\"background:#32BCAD;color:white;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;\">PIX</span>",
+      "expandable": false,
+      "countries": ["BR"]
+    },
+    "BOLETO": {
+      "yuno_type": "BOLETO",
+      "display_name": { "es": "Boleto", "en": "Boleto", "pt": "Boleto" },
+      "sub": { "es": "Pago en efectivo", "en": "Cash voucher", "pt": "Pagamento em dinheiro" },
+      "logo_html": "<span style=\"background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;\">Boleto</span>",
+      "expandable": false,
+      "countries": ["BR"]
+    },
+    "MERCADO_PAGO": {
+      "yuno_type": "MERCADO_PAGO",
+      "display_name": { "es": "Mercado Pago", "en": "Mercado Pago", "pt": "Mercado Pago" },
+      "sub": { "es": "Wallet Mercado Pago", "en": "Mercado Pago wallet", "pt": "Carteira Mercado Pago" },
+      "logo_html": "<span style=\"background:#009EE3;color:white;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;\">MercadoPago</span>",
+      "expandable": false,
+      "countries": ["AR","BR","MX","CO","CL","PE"]
+    },
+    "PSE": {
+      "yuno_type": "PSE",
+      "display_name": { "es": "PSE", "en": "PSE", "pt": "PSE" },
+      "sub": { "es": "Débito desde cuenta bancaria", "en": "Bank account debit", "pt": "Débito de conta bancária" },
+      "logo_html": "<span style=\"background:#0066B3;color:white;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;\">PSE</span>",
+      "expandable": false,
+      "countries": ["CO"]
+    },
+    "NEQUI": {
+      "yuno_type": "NEQUI",
+      "display_name": { "es": "Nequi", "en": "Nequi", "pt": "Nequi" },
+      "sub": { "es": "Wallet Nequi", "en": "Nequi wallet", "pt": "Carteira Nequi" },
+      "logo_html": "<span style=\"background:#D8137E;color:white;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;\">Nequi</span>",
+      "expandable": false,
+      "countries": ["CO"]
+    },
+    "ABITAB": {
+      "yuno_type": "ABITAB",
+      "display_name": { "es": "Abitab", "en": "Abitab", "pt": "Abitab" },
+      "sub": { "es": "Pago en efectivo en red Abitab", "en": "Cash voucher at Abitab", "pt": "Pagamento em dinheiro" },
+      "logo_html": "<span style=\"background:#0066B3;color:white;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;\">Abitab</span>",
+      "expandable": false,
+      "countries": ["UY"]
+    },
+    "OXXO": {
+      "yuno_type": "OXXO",
+      "display_name": { "es": "OXXO", "en": "OXXO", "pt": "OXXO" },
+      "sub": { "es": "Pago en efectivo", "en": "Cash voucher", "pt": "Pagamento em dinheiro" },
+      "logo_html": "<span style=\"background:#E20613;color:#FFCC00;font-size:11px;font-weight:900;padding:4px 9px;border-radius:6px;letter-spacing:.5px;\">OXXO</span>",
+      "expandable": false,
+      "countries": ["MX"]
+    }
+  }
+}
