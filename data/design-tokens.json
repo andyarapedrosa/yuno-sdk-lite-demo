@@ -1,0 +1,152 @@
+{
+  "_comment": "Canonical design token spec for Yuno SDK Lite demos. Every demo :root block must declare ALL of these tokens. The structure (HTML, JS, walkthrough, overlays) never changes — only this block changes per merchant.",
+
+  "_contract": "The :root block is the ONLY place merchant-specific design values live. All CSS rules use var(--token) exclusively. Zero hardcoded hex/font/radius values outside this block.",
+
+  "_input_style": "Input style is controlled by a class on <body>: 'inputs-boxed' (bg + border all sides, default) or 'inputs-line' (bottom border only, no bg — Renner style). Add corresponding CSS variants for each class.",
+
+  "_examples_note": "example_a and example_b are two CONTRASTING reference merchants, anonymized to teach the extraction range — never copy them literally. Archetype A: light theme, blue brand, rounded buttons, boxed inputs (typical health/tech/marketplace). Archetype B: light theme, red brand, square buttons (radius 0), underline inputs (typical fashion/retail). Always derive real values from the merchant screenshots; these only show plausible value shapes per token.",
+  "tokens": {
+    "brand": {
+      "var": "--brand",
+      "description": "Primary brand color. Used for: CTA buttons, active method radio, links, step indicator, accent text.",
+      "extract_from": "Primary CTA button background color in screenshots.",
+      "example_a": "#009ADB",
+      "example_b": "#E2001A"
+    },
+    "brand_dark": {
+      "var": "--brand-dark",
+      "description": "Darker variant of --brand. Used for: button hover states.",
+      "extract_from": "Derive by darkening --brand ~15%. Or observe hover state if available in screenshots.",
+      "example_a": "#0079AF",
+      "example_b": "#B5001B"
+    },
+    "brand_light": {
+      "var": "--brand-light",
+      "description": "Very light tint of brand color. Used for: selected method row background, info box backgrounds, recommendation pill background.",
+      "extract_from": "Selected/active state tinted background. If not visible, derive: brand color at 6-8% opacity on white.",
+      "example_a": "#F0F9FF",
+      "example_b": "#FFF5F5"
+    },
+    "brand_border": {
+      "var": "--brand-border",
+      "description": "Light brand-tinted border. Used for: info boxes, selected state borders when lighter accent is needed.",
+      "extract_from": "Derive from --brand at ~25% opacity on white, or use a pastel of brand color.",
+      "example_a": "#BAE6FD",
+      "example_b": "#FECACA"
+    },
+    "bg": {
+      "var": "--bg",
+      "description": "Page-level background. Applied to html/body.",
+      "extract_from": "Overall page background color in screenshots.",
+      "example_a": "#ffffff",
+      "example_b": "#ffffff"
+    },
+    "surface": {
+      "var": "--surface",
+      "description": "Primary card/panel/form surface. Used for: main form area, overlay cards.",
+      "extract_from": "Form card or main panel background in checkout screenshot.",
+      "example_a": "#ffffff",
+      "example_b": "#ffffff"
+    },
+    "surface_2": {
+      "var": "--surface-2",
+      "description": "Secondary surface. Used for: sidebar, field backgrounds (inputs-boxed mode), price summary panels, recommendation section bg.",
+      "extract_from": "Sidebar or secondary panel background. Often a very light gray.",
+      "example_a": "#F8FAFC",
+      "example_b": "#F9FAFB"
+    },
+    "border": {
+      "var": "--border",
+      "description": "Default border/divider color. Used for: card borders, input borders, table dividers, method row borders.",
+      "extract_from": "Border color on form fields or card outlines in screenshots.",
+      "example_a": "#E2E8F0",
+      "example_b": "#E5E7EB"
+    },
+    "text": {
+      "var": "--text",
+      "description": "Primary text color. Used for: headings, body copy, form values.",
+      "extract_from": "Main text color — usually near-black.",
+      "example_a": "#1A1A2E",
+      "example_b": "#111827"
+    },
+    "muted": {
+      "var": "--muted",
+      "description": "Secondary/muted text. Used for: labels, helper text, step indicators, method subtitles.",
+      "extract_from": "Label or placeholder text color in form fields.",
+      "example_a": "#6B7280",
+      "example_b": "#6B7280"
+    },
+    "success": {
+      "var": "--success",
+      "description": "Success/green color. Used for: completed step indicator, success overlay checkmark, approved badge.",
+      "extract_from": "Not usually visible in checkout — keep default #16A34A unless merchant uses a different green.",
+      "example_a": "#16A34A",
+      "example_b": "#16A34A"
+    },
+    "error": {
+      "var": "--error",
+      "description": "Error/danger color. Used for: validation messages, error overlays.",
+      "extract_from": "Keep default #DC2626 unless merchant has a distinct error color.",
+      "example_a": "#DC2626",
+      "example_b": "#DC2626"
+    },
+    "pix": {
+      "var": "--pix",
+      "description": "PIX brand teal. Used for: PIX overlay logo, QR border, copy button. Rarely changes — PIX has its own brand color.",
+      "extract_from": "PIX brand color: #32BCAD. Only override if merchant uses a different shade in their actual PIX UI.",
+      "example_a": "#32BCAD",
+      "example_b": "#32BCAD"
+    },
+    "issuer": {
+      "var": "--issuer",
+      "description": "3DS issuer bank color for the OTP overlay header. Changes per country/account.",
+      "extract_from": "Use the bank color configured in data/countries.json for the selected country.",
+      "example_a": "#EC7000",
+      "note": "Itaú orange for BR. Galicia orange for AR. Each country has its own issuer — always use the color from data/countries.json."
+    },
+    "radius_btn": {
+      "var": "--radius-btn",
+      "description": "Button border-radius. Controls shape of all CTA buttons.",
+      "extract_from": "Observe button shape in CTA screenshots: 0px = square (Renner), 6-8px = slightly rounded, 24px = pill (rounded).",
+      "example_a": "8px",
+      "example_b": "0px",
+      "options": ["0px (square)", "6px (slight)", "8px (rounded)", "24px (pill)"]
+    },
+    "radius_card": {
+      "var": "--radius-card",
+      "description": "Card/panel border-radius.",
+      "extract_from": "Card rounding in screenshots. Usually 10-16px for modern checkouts.",
+      "example_a": "12px",
+      "example_b": "8px"
+    },
+    "radius_input": {
+      "var": "--radius-input",
+      "description": "Form input border-radius. Ignored when inputs-line style is active.",
+      "extract_from": "Input field rounding. 0 = no rounding, 4-6px = slight.",
+      "example_a": "6px",
+      "example_b": "0px"
+    },
+    "font": {
+      "var": "--font",
+      "description": "Font-family stack for the entire demo.",
+      "extract_from": "Identify font from screenshots or merchant's CSS. If unknown, default to system stack.",
+      "example_a": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "example_b": "'Helvetica Neue', Arial, sans-serif",
+      "note": "If a custom web font is needed, add a <link> to Google Fonts before the <style> block and reference it here."
+    }
+  },
+
+  "input_style_classes": {
+    "inputs-boxed": {
+      "description": "Default. Inputs have a tinted background (--surface-2) and rounded border-radius. No visible border outline — focus state shows brand ring.",
+      "css": ".inputs-boxed .form-group input, .inputs-boxed .form-group select { background: var(--surface-2); border: none; border-radius: var(--radius-input); } .inputs-boxed .form-group input:focus { box-shadow: 0 0 0 2px var(--brand); }"
+    },
+    "inputs-line": {
+      "description": "Underline style. Inputs have no background, only a bottom border. Common in fashion/retail merchants (Renner, Zara).",
+      "css": ".inputs-line .form-group input, .inputs-line .form-group select { background: transparent; border: none; border-bottom: 1.5px solid var(--border); border-radius: 0; padding: 0 2px; } .inputs-line .form-group input:focus { box-shadow: none; border-bottom-color: var(--brand); }"
+    }
+  },
+
+  "root_block_template": "/* ═══════════════════════════════════════════════════════\n   MERCHANT DESIGN TOKENS — only this block changes per merchant\n   Structure (HTML, JS, walkthrough, overlays) is standardized\n   ═══════════════════════════════════════════════════════ */\n:root {\n  /* Brand */\n  --brand:        {{brand}};       /* primary CTA, active states, links */\n  --brand-dark:   {{brand_dark}};  /* button hover */\n  --brand-light:  {{brand_light}}; /* selected row bg, info box bg */\n  --brand-border: {{brand_border}};/* info box border */\n\n  /* Theme */\n  --bg:        {{bg}};      /* page background */\n  --surface:   {{surface}}; /* form/card surface */\n  --surface-2: {{surface_2}};/* sidebar, field bg */\n  --border:    {{border}};  /* dividers, card borders */\n  --text:      {{text}};    /* primary text */\n  --muted:     {{muted}};   /* secondary text */\n\n  /* Shape */\n  --radius-btn:   {{radius_btn}};   /* 0 = square, 8px = rounded, 24px = pill */\n  --radius-card:  {{radius_card}};  /* card/panel rounding */\n  --radius-input: {{radius_input}}; /* input rounding (boxed mode) */\n\n  /* Typography */\n  --font: {{font}};\n\n  /* Semantic (rarely change) */\n  --success: #16A34A;\n  --error:   #DC2626;\n  --pix:     #32BCAD;\n\n  /* 3DS Issuer (from data/countries.json per country) */\n  --issuer: {{issuer}};\n}"
+}

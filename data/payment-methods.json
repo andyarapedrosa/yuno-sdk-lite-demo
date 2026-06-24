@@ -9,7 +9,7 @@
       "sub": { "es": "Crédito o débito", "en": "Credit or debit", "pt": "Crédito ou débito" },
       "logo_html": "<div class=\"pm-logos\"><div class=\"logo-visa\">VISA</div><div class=\"logo-mc\"><div class=\"mc1\"></div><div class=\"mc2\"></div></div><div class=\"logo-amex\">AMEX</div></div>",
       "expandable": true,
-      "countries": "*"
+      "countries": ["MX","IN","ES","BR","CO","AR","PE","UY","US"]
     },
     "APPLE_PAY": {
       "yuno_type": "APPLE_PAY",
@@ -31,8 +31,7 @@
       "yuno_type": "CLICK_TO_PAY",
       "display_name": { "es": "Click to Pay", "en": "Click to Pay", "pt": "Click to Pay" },
       "sub": { "es": "Compra rápida y segura", "en": "Fast secure checkout", "pt": "Compra rápida e segura" },
-      "logo_html": "<img src=\"c2p-logo.png\" style=\"height:18px;\" alt=\"Click to Pay\">",
-      "asset": "c2p-logo.png",
+      "logo_html": "<span style=\"display:inline-flex;align-items:center;gap:4px;background:linear-gradient(90deg,#1A1F71 0%,#F7B600 100%);color:white;font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;letter-spacing:.3px;\">CLICK<span style=\"font-size:12px;\">→</span>PAY</span>",
       "expandable": false,
       "countries": ["MX","BR","CO","PE","AR","US"]
     },
@@ -50,7 +49,7 @@
       "sub": { "es": "Pagar con cuenta PayPal", "en": "Pay with PayPal", "pt": "Pagar com PayPal" },
       "logo_html": "<div class=\"logo-paypal\"><span class=\"pp-dark\">Pay</span><span class=\"pp-light\">Pal</span></div>",
       "expandable": false,
-      "_note": "PayPal is NOT mounted via mountCheckoutLite — uses external buttons.",
+      "_note": "PayPal IS mounted via mountCheckoutLite (not external buttons). Only GOOGLE_PAY and APPLE_PAY use mountExternalButtons.",
       "countries": ["MX","ES","BR","CO","PE","AR","US"]
     },
     "UPI": {
@@ -131,7 +130,7 @@
       "sub": { "es": "Wallet Mercado Pago", "en": "Mercado Pago wallet", "pt": "Carteira Mercado Pago" },
       "logo_html": "<span style=\"background:#009EE3;color:white;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;\">MercadoPago</span>",
       "expandable": false,
-      "countries": ["AR","BR","MX","CO","CL","PE"]
+      "countries": ["AR","BR","MX","CO","CL","PE","UY"]
     },
     "PSE": {
       "yuno_type": "PSE",
@@ -164,6 +163,14 @@
       "logo_html": "<span style=\"background:#E20613;color:#FFCC00;font-size:11px;font-weight:900;padding:4px 9px;border-radius:6px;letter-spacing:.5px;\">OXXO</span>",
       "expandable": false,
       "countries": ["MX"]
+    },
+    "NU_PAY": {
+      "yuno_type": "NU_PAY",
+      "display_name": { "es": "NuPay", "en": "NuPay", "pt": "NuPay" },
+      "sub": { "es": "Paga con saldo Nubank", "en": "Pay with Nubank balance", "pt": "Pague com saldo Nubank" },
+      "logo_html": "<span style=\"background:#820AD1;color:white;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;\">NuPay</span>",
+      "expandable": false,
+      "countries": ["BR"]
     }
   }
 }

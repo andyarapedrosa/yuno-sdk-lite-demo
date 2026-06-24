@@ -1,0 +1,4 @@
+# Copy this to <demo_dir>/.gitignore for any LIVE demo (with a backend + .env).
+# The secret key must never be committed.
+.env
+node_modules/
