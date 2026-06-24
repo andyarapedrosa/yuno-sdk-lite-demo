@@ -1,6 +1,63 @@
 # Skill Adjustments — Running Changelog
 
-**Status: v1.1 on 2026-05-22.** v1 closed earlier today; v1.1 adds explicit pain-points discovery step + docs-grounded sourcing rule.
+**Status: v3 on 2026-06-23.** Skill now produces a LIVE demo (real sandbox calls) with up-front credential collection + validation (see v3 entry). v2 (same day) made it country/language agnostic + corrected the walkthrough to 8 steps. v1.1 (2026-05-22) added pain-points discovery + docs-grounded sourcing.
+
+---
+
+## 2026-06-23 · v3 — LIVE demo: credential collection + validation + backend
+
+### Motivation
+A visual simulation can't actually create a customer/session/payment. To demo the *real* SDK Lite flow we need the **public key + private secret key + account code** — and since the private key must never reach the browser, every demo now ships a small backend (the Invisalign `server.js` pattern, made agnostic).
+
+### Adjustments applied
+1. **Step 0 (blocking, first)** in `SKILL.md` — collect + validate credentials before any design work.
+2. **`scripts/setup-credentials.sh`** — masked prompt for the 3 values (never echoes the secret), runs the validator, writes `<demo_dir>/.env` (`chmod 600`) + `.gitignore` (`.env`). Always collects fresh (does NOT read `~/.zshenv`), per decision.
+3. **`scripts/validate-credentials.mjs`** — real API validation: `POST /v1/customers` (checks the keys) → `POST /v1/checkout/sessions` (checks the account code), per chosen country/env, reusing the per-country `test_customer`. Masks keys in output; exit 0/1. Tested live: fake keys → HTTP 401 → clean ✗.
+4. **`reference/server.example.js`** — agnostic Express backend (keys/country/currency from `.env`; 3 routes; `customer_payer.id` only; OTT in `payment_method.token`; robust error extraction; only the public key reaches the frontend). Plus `reference/.env.example` and `reference/demo.gitignore` (fixes the Invisalign gap where `.env` was not gitignored).
+5. **Directive #2 rewritten** — LIVE flow (real SDK wiring) replaces `simulateCheckout()`; output is `server.js` + `public/index.html` + `.env` + `.gitignore` + `package.json`. SKILL.md Output Structure, Step 5–8 and README updated; GitHub Pages publish removed (a live demo needs the backend).
+
+### Security
+- Private key lives only in `.env` (gitignored, chmod 600), never printed/committed, never sent to the browser. Frontend gets the public key via `/api/session`.
+
+### Status
+- [x] Applied 2026-06-23. Validator verified live (401 path). Full live generation depends on the user supplying a valid account code (several countries pending per `DEMOS/CREDENTIALS.md`).
+
+---
+
+## 2026-06-23 · v2 — Agnostic refactor + cross-demo insights + 8-step correction (Invisalign ground truth)
+
+### Motivation
+The skill had drifted toward Brazil/Portuguese assumptions. Separately, the walkthrough step count had **regressed to 10** in some artifacts. The **8-step walkthrough is canonical** — it is what the most up-to-date working demo (**Invisalign**, the only one with a real Express backend) actually ships, and what the repo's `data/steps.json` + `SKILL.md` already used. The 10-step variant (which split "SDK Lite Integration" into Initialize+mount / User selects / Get OTT) is the stale model; it leaked into the local skill copy and the reference templates, and is what made the **Mercado Livre** demo render 10 steps. This pass (a) makes the skill **country/language/issuer/document agnostic** and (b) **re-aligns everything to 8 steps**, including fixing the reference templates that still walked 10.
+
+### Source of truth used
+- `DEMOS/Invisalign/public/index.html` (the demo that actually runs, 8 steps) + `server.js` — validated SDK call patterns and the canonical 8-step walkthrough.
+- `DEMOS/Invisalign/sdk-integration.js` was found **stale** (pre-2026-05-26-audit): no-await `initialize`/`startCheckout`, 1-param `yunoCreatePayment`, conditional `continuePayment`, `data.status`. The running `public/index.html` uses the corrected forms — confirming the Content Rules are ground truth, so reference `*-sdk-integration.js` files must match them.
+
+### The 8 canonical steps (per Invisalign working demo)
+1 Create Customer · 2 Create Checkout Session · 3 List Payment Methods · 4 SDK Lite Integration (initialize · startCheckout · mountExternalButtons · mountCheckoutLite · submitOneTimeTokenForm) · 5 Create Payment · 6 continuePayment · 7 3DS Challenge · 8 Payment Result.
+
+### Adjustments applied
+1. **Kept `data/steps.json` at 8 steps** (the repo was already correct) and made the step bodies agnostic: `document_type` → `{{DOCUMENT_TYPE}}`, document number → `{{CUSTOMER_DOCUMENT}}`, phone `country_code` → `{{PHONE_COUNTRY_CODE}}`.
+2. **Fixed the reference templates from 10 → 8 steps** (`reference/cinepolis-index.html`, `reference/renner-web-index.html`) — merged the three split SDK sub-steps back into a single "SDK Lite Integration" step and renumbered, so cloning a template no longer generates a 10-step walkthrough. Two-stage nav and `COUNTRY_OVERLAY_CFG` preserved.
+3. **`data/countries.json`** — added `default_document_type` (CPF/DNI/CC/CI/NIF/CURP/PAN; `null` = no document), `phone_country_code` and an illustrative `test_customer` (realistic name + locally-formatted document; null where the market needs none) per country; added PAYPAL to UY; documented the agnostic contract.
+   Plus **`reference/request-bodies-by-country.md`** — the 8-step request/response bodies fully resolved for all 9 countries (correct document type, document omitted for US, masked keys), so every country has a reviewable valid body set. Validated end-to-end by generating a US/en demo (document omitted, English, USD/Chase, no BR/PT leakage) and the MX/es contrast (document present, CURP, Spanish).
+   Credentials are never collected/embedded — the visual demo is a simulation; walkthrough keys are masked (`pk_sandbox_...`). Documented in SKILL.md Step 0d.
+4. **`data/payment-methods.json`** — added **NU_PAY** (BR wallet, validated in Invisalign). Now 21 methods.
+5. **`data/design-tokens.json`** — renamed merchant-named examples (`invisalign_example` / `renner_example`) to anonymized archetypes (`example_a` / `example_b`) + added `_examples_note`.
+6. **`SKILL.md`** — kept 8-step numbering; new **Directive #6 (Language & locale agnostic)**; Step 0a market-scope (single vs multi-country); Step 0d document/phone/language are country-driven; Step 2 resolves issuer/doc/lang/challenge per country; Step 4 renders the 3DS overlay per `challenge_variant`; new Content Rules #21–#26 (customer_payer.id only, robust API-error extraction, `location.protocol` HTTPS check, `unmountAllExternalButtons` reset, lazy SDK init, country-driven document).
+7. **`reference/cinepolis-sdk-integration.js`** — **fixed stale patterns** so the Step 5 clone template matches the Content Rules and the working Invisalign demo: `await Yuno.initialize` / `await startCheckout`, 2-param `yunoCreatePayment(oneTimeToken, tokenWithInformation)`, unconditional `continuePayment`, wallet `mountExternalButtons` + Apple Pay `location.protocol` gate + `unmountAllExternalButtons` reset.
+8. **`README.md`** — counts updated (8 steps / 21 methods / 9 countries) + agnostic feature note.
+
+### Lesson
+The 10-step split was a regression. Canonical = **8 steps** (Invisalign). Any future demo that comes out with 10 steps was generated from a stale template — regenerate against the 8-step `steps.json` + fixed reference templates.
+
+### What did NOT change
+- Two-stage Request→Response walkthrough nav + `COUNTRY_OVERLAY_CFG` (from PR #128).
+- The design token contract and responsive breakpoints.
+
+### Status
+- [x] All v2 adjustments applied 2026-06-23
+- [ ] Validate on a fresh non-BR, non-Portuguese demo generation (e.g. ES/MX or EN/US) — recommended next test
 
 Track each future iteration here. Each adjustment should be:
 1. Recorded here with date + motivation
@@ -191,6 +248,65 @@ For any merchant where the payment-step layout has a 3-col grid (recap | methods
 - [x] PIX tip layout fixed
 - [x] rm-screen max-width 600
 - [x] Lesson added below directive 4 in SKILL.md
+
+---
+
+## 2026-05-26 · Design token system — padronização entre demos
+
+### Motivação
+Demos estavam customizando design de forma ad-hoc, aplicando deltas diferentes sem uma estrutura clara. O objetivo é que novas demos sejam "plug-and-play": só a `:root` muda, o resto do CSS é padronizado e usa `var(--token)`.
+
+### Adjustments applied
+1. **`data/design-tokens.json` criado** — spec canônica de todos os tokens: descrição, como extrair de screenshots, exemplos Invisalign e Renner
+2. **SKILL.md Step 0b atualizado** — extração de screenshots agora mapeia diretamente para tokens (tabela screenshot element → token var)
+3. **SKILL.md Step 0d atualizado** — `brand_accent_hex` substituído por `design_tokens` (mapa completo) + `input_style` class
+4. **SKILL.md Step 3 reescrito** — não é mais "lista de deltas", é "popular tokens no VISUAL_BRIEF". A única mudança de CSS por merchant é a `:root` block
+5. **SKILL.md Step 4 reescrito** — geração em 6 etapas ordenadas: `:root` → body class → font link → content → STEPS → issuer
+6. **Nova seção "Directive #4 — Design token system"** no SKILL.md com o `:root` canônico + CSS de input styles (boxed e line)
+7. **Regra adicionada**: zero hex hardcoded fora do `:root`. Qualquer novo valor de design vira token.
+
+### O que NÃO mudou
+- Invisalign demo (não tocado)
+- Estrutura HTML, JS, walkthrough, overlays — permanece padronizada
+- `data/steps.json`, `data/countries.json`, `data/payment-methods.json`
+
+### Status
+- [x] Todos os ajustes aplicados em 2026-05-26
+
+---
+
+## 2026-05-26 · Invisalign walkthrough audit — technical accuracy pass
+
+### Pain points observed
+- Step 1 request/response omitia `document` (CPF) e `phone` — mas o server.js realmente os envia
+- `Yuno.initialize()` e `startCheckout()` eram documentados como sem `await`, mas o código real usa `await` em ambos
+- `continuePayment` era mostrado condicional em `sdk_action_required` — código real chama sempre
+- `yunoPaymentResult` era mostrado como `yunoPaymentResult(data)` com `data.status` — código real recebe `status` como string direta
+- `yunoCreatePayment` sem o segundo parâmetro `tokenWithInformation` em vários lugares
+- `account_id` ausente nos requests de `/v1/checkout/sessions` e `/v1/payments` no `steps.json`
+- Botão "Próximo" avançava o step diretamente — não passava por Request → Response
+
+### Adjustments applied
+1. **Step 1**: `document` (CPF) + `phone` adicionados a request_curl e response_body em `steps.json` e walkthrough Invisalign
+2. **Content rule #2 corrigida**: `Yuno.initialize()` IS async (await). `startCheckout()` IS async (await). Documentado em SKILL.md e SDK_LITE_IMPLEMENTATION.md
+3. **Content rule nova**: `startCheckout` chamado UMA VEZ por sessão — nunca rechamar por método
+4. **Content rule nova**: `continuePayment` chamado SEMPRE após POST 2xx — não condicional
+5. **Content rule nova**: `yunoPaymentResult(status)` — status é STRING direta, não objeto
+6. **`yunoCreatePayment` assinatura**: `(oneTimeToken, tokenWithInformation)` em todos os lugares
+7. **Step 6 response**: mostra OTT (UUID v4) + estrutura completa do `tokenWithInformation`
+8. **Step 7 request**: `account_id` adicionado ao body em `steps.json`
+9. **Step 8 requestCode**: removida verificação condicional de `sdk_action_required`; `continuePayment` sempre chamado
+10. **Step 10**: `yunoPaymentResult(status)` com status string; response mostra string direta, não objeto
+11. **Navegação walkthrough**: botão "Próximo" agora faz Request → Response → próximo passo. Implementado `updateNextBtn()` pattern
+
+### Files updated
+- `data/steps.json` — fonte canônica para novas demos
+- `SKILL.md` — content rules reescritas (era regra #2, virou regras #1-#20)
+- `memory/demos/SDK_LITE_IMPLEMENTATION.md` — guia canônico atualizado
+- `DEMOS/Invisalign/public/index.html` — walkthrough steps 8 e 10 corrigidos + step 1 CPF
+
+### Status
+- [x] Todos os ajustes aplicados em 2026-05-26
 
 ---
 

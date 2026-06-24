@@ -1,74 +1,82 @@
-# Yuno SDK Lite Demo Generator — Claude Code skill
+# SDK Lite Demo Generator
 
-A Claude Code skill that generates presales-grade interactive HTML demos of any merchant's checkout integrated with **Yuno SDK Lite** — replicating the merchant's real UI with pixel fidelity.
+Generate presales-grade interactive demos of any merchant's checkout integrated with Yuno SDK Lite — replicating the merchant's real UI with pixel fidelity.
 
-> **Status:** This is a personal share while [PR #92](https://github.com/yuno-payments/yuno-claude-plugin/pull/92) is under review. Once merged into the `yuno-claude-plugin`, you'll get this skill automatically via `claude plugin update yuno`.
+## Key features
 
-## Install (30 seconds)
+- **Pixel fidelity to merchant UI** — acts as expert front-end designer, reads real merchant screenshots via multimodal Read and replicates layout, copy, icons, spacing exactly (not "inspired by").
+- **Two reference templates** — mobile (3 phones, Cinépolis-style) and web (3 country tabs, Renner-style 3-column checkout).
+- **Interactive pain-points discovery** — asks the user via `AskUserQuestion` which pains the merchant has today (mono-acquirer, slow APMs, legacy PIX, etc.) and maps each to a Yuno capability.
+- **Solutions-only recommendations** — never exposes merchant gaps; renders positive Yuno feature cards. Every card is grounded in real Yuno documentation (no invented features).
+- **LIVE payment flow** — the CTA runs the real Yuno SDK Lite flow against the sandbox (create customer → session → SDK → payment → continuePayment → result). A small Node backend holds the private key; the browser only gets the public key.
+- **8-step SDK walkthrough** — Request/Response tabs per step (two-stage Next nav), validated against Yuno SDK Web docs and a real working sandbox integration.
+- **Language & country agnostic** — every demo-facing string (methods, walkthrough, recommendations, overlays) renders in the country's language (`pt`/`es`/`en`); document type, phone code, currency, issuer and 3DS variant all follow the country with zero hardcoding.
+- **Fully responsive** — 4 breakpoints (1280 / 1100 / 900 / 640) with mandatory CSS hygiene to prevent horizontal overflow.
+- **9 countries, 21 payment methods preset** — MX, IN, ES, BR, CO, AR, PE, UY, US covering CARD, PIX, OXXO, PSE, ABITAB, BIZUM, SEPA, NU_PAY, etc.
 
-```bash
-git clone https://github.com/andyarapedrosa/yuno-sdk-lite-demo.git \
-  ~/.claude/skills/yuno-sdk-lite-demo
+## Usage examples
+
 ```
-
-That's it. Open a new Claude Code session and trigger with:
-
-```
-> Cria uma demo Yuno SDK Lite pro merchant <NOME>
-> Create a presales demo for merchant X covering BR, AR, UY
+> Cria uma demo Yuno SDK Lite pro merchant Renner
+> Generate a presales demo for merchant X covering BR, AR, UY
 > Demo SDK Lite for Cinépolis mobile
+> Create checkout demo for Despegar
 ```
 
-## What the skill does
+## Workflow
 
-The skill acts as an **expert front-end designer**:
+1. **Step 0 (blocking):** collect + validate credentials (`scripts/setup-credentials.sh`) → writes gitignored `.env`
+2. **Step 0a:** asks platform (web or mobile) + market scope (single vs multi-country)
+3. **Step 0b:** requires screenshot of the PAYMENT STEP specifically + per-method UI screenshots
+4. **Step 0c:** interactive pain-points discovery (multi-select)
+5. **Step 0d:** collects merchant inputs (name, design tokens, countries, language, customer, output dir)
+6. **Step 1:** validates SDK signatures against context7 / `/yuno-payments/yuno-sdk-web`
+7. **Step 2-4:** resolves config from data files + reads reference + builds the frontend (real SDK wiring)
+8. **Step 5-7:** backend (`server.js` from `reference/server.example.js`) + package.json + assets + run
+9. **Step 8:** verification (no placeholders, secret only in `.env`, responsive, live payment reaches a status)
 
-1. Asks the platform (web / mobile)
-2. Asks for screenshots of the merchant's real PAYMENT step (multimodal — reads the images directly)
-3. Asks interactively about merchant pain points (multi-select)
-4. Maps each pain to a Yuno capability grounded in real Yuno docs
-5. Generates a fully responsive HTML demo with:
-   - Pixel-fidelity merchant chrome (header, nav, search, etc.)
-   - 3 country variants (e.g. BR / AR / UY)
-   - Yuno SDK Lite payment form embedded into the merchant's checkout
-   - Iterative flow: click `FINALIZAR PEDIDO` → spinner → 3DS / PIX QR → success
-   - Solutions-only recommendations section (4 cards, docs-linked)
-   - 10-step SDK walkthrough with Request/Response tabs
+## Trigger keywords
 
-Output goes to `~/DEMOS/<merchant>/index.html`.
+`demo SDK Lite`, `demo SDK Lite for <merchant>`, `create Yuno demo`, `presales demo`, `merchant demo`, `gerar demo Yuno`, `demo presales`, `checkout demo`
 
-## Reference templates included
+## Credentials required (collected up front)
 
-- `reference/cinepolis-index.html` — mobile reference (3 phones, dark theme)
-- `reference/renner-web-index.html` — web reference (3 country tabs, light theme, Renner-style 3-col checkout)
+A live demo needs three Yuno Dashboard values — **public API key**, **private secret key**, **account code** (Developers → API keys). Step 0 runs `scripts/setup-credentials.sh`, which prompts (masked), validates them against the real API (`scripts/validate-credentials.mjs`), and writes a gitignored `.env`. The private key stays server-side; the browser only ever gets the public key. Node 18+ required.
 
-## What's in here
+## Output
 
 ```
-yuno-sdk-lite-demo/
-├── SKILL.md                # canonical brain (4 core directives + workflow)
-├── README.md               # this file
-├── ADJUSTMENTS.md          # iteration history
-├── data/
-│   ├── steps.json          # 10 SDK walkthrough steps
-│   ├── payment-methods.json # 19 methods
-│   └── countries.json      # 9 country presets
-└── reference/
-    ├── cinepolis-index.html (mobile baseline)
-    ├── cinepolis-sdk-integration.js
-    ├── renner-web-index.html (web baseline)
-    └── renner-web-VISUAL_BRIEF-example.md
+<output_dir>/
+├── .env                    # real keys — gitignored, chmod 600, NEVER committed
+├── .gitignore              # .env + node_modules/
+├── server.js               # backend (holds the private key)
+├── package.json            # express + dotenv
+├── sdk-integration.js      # dev-facing reference copy
+├── VISUAL_BRIEF.md         # extracted from screenshots
+└── public/
+    ├── index.html          # demo frontend (real SDK wiring)
+    └── [logo / product / method assets]
 ```
 
-## After PR #92 merges
+Run with `npm install && npm start` → `http://localhost:3033`.
 
-Once the PR is merged into `yuno-claude-plugin`, you can clean up this personal copy:
+## Reference templates
 
-```bash
-rm -rf ~/.claude/skills/yuno-sdk-lite-demo
-claude plugin update yuno   # now uses the plugin's version (skill name changes to `sdk-lite-demo` without prefix)
-```
+- `reference/cinepolis-index.html` — mobile reference (3 phone mockups, dark theme). Validated through 30+ commits on the original Cinépolis demo.
+- `reference/renner-web-index.html` — web reference (3 country tabs, light theme, 3-column Renner-style checkout). Built and validated against real Renner screenshots.
 
-## License
+## Data files
 
-Internal Yuno tooling. Distribution within Yuno is fine; please don't share externally without checking with the AI team.
+- `data/steps.json` — 8 canonical SDK walkthrough steps in PT + ES + EN, fully templated with `{{PLACEHOLDERS}}`, validated against context7 SDK docs and a real working integration
+- `data/payment-methods.json` — 21 methods with inline logos
+- `data/countries.json` — 9 countries with defaults (currency, default methods, language, document type, phone code, 3DS variant, issuer color)
+- `data/design-tokens.json` — canonical `:root` token spec (the only merchant-specific CSS), with two anonymized example archetypes
+
+## When NOT to use
+
+- Real integration → use `add-payment-method` or `provider-migration`
+- PRD → use `prd` or `factory:factory-prd`
+- Real payment testing → use `payment-tester`
+- Merchant certification → use the `matrix-certification` skill (separate plugin)
+
+This skill produces sales/presales demo material, **not production code**.

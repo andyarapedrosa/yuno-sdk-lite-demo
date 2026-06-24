@@ -2345,12 +2345,15 @@
                   <div class="cf-pci">Encriptado por Yuno · PCI DSS Nivel 1</div>
                 </div>
               </div>
+              <div style="padding:18px 24px 24px;"><button class="rm-cta" onclick="simulateCheckout('credit','ar')">FINALIZAR COMPRA</button></div>
             </div>
             <div class="pm-content" data-pm="mp">
               <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Vas a ser redirigido a <strong style="color:var(--text);">Mercado Pago</strong> para pagar con saldo o tarjeta de tu cuenta.</div>
+              <div style="padding:0 24px 24px;"><button class="rm-cta" onclick="simulateCheckout('mp','ar')">FINALIZAR COMPRA</button></div>
             </div>
             <div class="pm-content" data-pm="paypal">
               <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Pagá con tu cuenta <strong style="color:var(--text);">PayPal</strong>. Se abrirá una ventana segura para confirmar.</div>
+              <div style="padding:0 24px 24px;"><button class="rm-cta" onclick="simulateCheckout('paypal','ar')">FINALIZAR COMPRA</button></div>
             </div>
           </div>
         </div>
@@ -2434,10 +2437,6 @@
               <div class="pm-row-icon"><span class="l-abitab" style="padding:3px 5px;">Abitab</span></div>
               <div class="pm-row-name">Abitab / RedPagos</div>
             </div>
-            <div class="pm-row" onclick="selectPM(this,'uy','paypal')">
-              <div class="pm-row-icon"><span class="l-paypal-dark" style="font-size:12px;">P</span><span class="l-paypal-light" style="font-size:12px;">P</span></div>
-              <div class="pm-row-name">PayPal</div>
-            </div>
           </div>
 
           <div class="pm-stage">
@@ -2457,18 +2456,19 @@
                   <div class="cf-pci">Encriptado por Yuno · PCI DSS Nivel 1</div>
                 </div>
               </div>
+              <div style="padding:18px 24px 24px;"><button class="rm-cta" onclick="simulateCheckout('credit','uy')">FINALIZAR COMPRA</button></div>
             </div>
             <div class="pm-content" data-pm="oca">
               <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Pagá con tu tarjeta <strong style="color:var(--text);">OCA</strong> — red dominante en Uruguay, hasta 6 cuotas sin interés.</div>
+              <div style="padding:0 24px 24px;"><button class="rm-cta" onclick="simulateCheckout('oca','uy')">FINALIZAR COMPRA</button></div>
             </div>
             <div class="pm-content" data-pm="mp">
               <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Vas a ser redirigido a <strong style="color:var(--text);">Mercado Pago</strong>.</div>
+              <div style="padding:0 24px 24px;"><button class="rm-cta" onclick="simulateCheckout('mp','uy')">FINALIZAR COMPRA</button></div>
             </div>
             <div class="pm-content" data-pm="abitab">
               <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Pagá en efectivo en cualquier <strong style="color:var(--text);">Abitab o RedPagos</strong>. Te generamos un cupón con vencimiento en 3 días.</div>
-            </div>
-            <div class="pm-content" data-pm="paypal">
-              <div style="padding:32px;text-align:center;color:var(--text-soft);font-size:13px;">Pagá con tu cuenta <strong style="color:var(--text);">PayPal</strong>.</div>
+              <div style="padding:0 24px 24px;"><button class="rm-cta" onclick="simulateCheckout('abitab','uy')">FINALIZAR COMPRA</button></div>
             </div>
           </div>
         </div>
@@ -2630,7 +2630,7 @@
 <!-- ============ WALKTHROUGH SECTION (light theme) ============ -->
 <div class="wt-section">
   <div class="wt-header">
-    <span class="wt-label"><span style="width:5px;height:5px;border-radius:50%;background:#E2001A;"></span>10 STEPS · PAYMENT WITHOUT ENROLLMENT</span>
+    <span class="wt-label"><span style="width:5px;height:5px;border-radius:50%;background:#E2001A;"></span>8 STEPS · PAYMENT WITHOUT ENROLLMENT</span>
     <h2 class="wt-title">Como funciona o <em>Yuno SDK Lite</em> por dentro</h2>
     <p class="wt-sub">Cada etapa do checkout acima é descrita aqui — request, response, e o que muda no frontend Renner versus o que a Yuno orquestra.</p>
   </div>
@@ -2681,14 +2681,108 @@ function toggleCard(el) {
 // ============================================================
 var currentMethod = null;
 
+// Overlay content per country tab — keeps the BR/AR/UY flows aligned
+// with the sidebar issuer, currency, and language for that country.
+var COUNTRY_OVERLAY_CFG = {
+  br: {
+    processing: {
+      title: 'Processando pagamento',
+      sub: 'Aguarde enquanto a Yuno orquestra o pagamento<br>com o adquirente selecionado…'
+    },
+    tds: {
+      bank: 'Itaú',
+      title: 'Verificação de segurança',
+      msg: 'Seu banco solicita confirmar sua identidade para autorizar o pagamento de <strong>R$ 537,01</strong> na Lojas Renner.',
+      hint: 'Código de 6 dígitos enviado ao número final <strong>••34</strong>',
+      btn: 'Verificar'
+    },
+    success: {
+      title: 'Pedido confirmado!',
+      sub: 'Em instantes você receberá um e-mail<br>com a confirmação e o código de rastreio.',
+      rows: [['Pedido', null], ['Total pago', 'R$ 537,01'], ['Entrega', '3-5 dias úteis'], ['Forma', null]],
+      cta: 'CONTINUAR COMPRANDO'
+    },
+    methodNames: {
+      renner: 'Cartão Renner', credit: 'Cartão de crédito', meu: 'Meu Cartão',
+      presente: 'Cartão-Presente', caixa: 'Cartão Virtual Caixa', c2p: 'Click to Pay',
+      pix: 'PIX', mp: 'Mercado Pago', paypal: 'PayPal'
+    }
+  },
+  ar: {
+    processing: {
+      title: 'Procesando pago',
+      sub: 'Esperá mientras Yuno orquesta el pago<br>con el adquirente seleccionado…'
+    },
+    tds: {
+      bank: 'Galicia',
+      title: 'Verificación de seguridad',
+      msg: 'Tu banco solicita confirmar tu identidad para autorizar el pago de <strong>ARS 89.900</strong> en Renner.',
+      hint: 'Código de 6 dígitos enviado al número final <strong>••34</strong>',
+      btn: 'Verificar'
+    },
+    success: {
+      title: '¡Pedido confirmado!',
+      sub: 'En breves momentos recibirás un e-mail<br>con la confirmación y el código de seguimiento.',
+      rows: [['Pedido', null], ['Total pagado', 'ARS 89.900'], ['Entrega', '4-6 días hábiles'], ['Método', null]],
+      cta: 'SEGUIR COMPRANDO'
+    },
+    methodNames: { credit: 'Tarjeta de crédito', mp: 'Mercado Pago', paypal: 'PayPal' }
+  },
+  uy: {
+    processing: {
+      title: 'Procesando pago',
+      sub: 'Esperá mientras Yuno orquesta el pago<br>con el adquirente seleccionado…'
+    },
+    tds: {
+      bank: 'Itaú UY',
+      title: 'Verificación de seguridad',
+      msg: 'Tu banco solicita confirmar tu identidad para autorizar el pago de <strong>UYU 21.500</strong> en Renner.',
+      hint: 'Código de 6 dígitos enviado al número final <strong>••34</strong>',
+      btn: 'Verificar'
+    },
+    success: {
+      title: '¡Pedido confirmado!',
+      sub: 'En breves momentos recibirás un e-mail<br>con la confirmación y el código de seguimiento.',
+      rows: [['Pedido', null], ['Total pagado', 'UYU 21.500'], ['Entrega', '3-5 días hábiles'], ['Método', null]],
+      cta: 'SEGUIR COMPRANDO'
+    },
+    methodNames: { credit: 'Tarjeta de crédito', oca: 'OCA', mp: 'Mercado Pago', abitab: 'Abitab', paypal: 'PayPal' }
+  }
+};
+
+function applyCountryToOverlays(country) {
+  var cfg = COUNTRY_OVERLAY_CFG[country] || COUNTRY_OVERLAY_CFG.br;
+  var set = function(sel, prop, val) {
+    var el = document.querySelector(sel);
+    if (el && val != null) el[prop] = val;
+  };
+  set('#overlay-processing .overlay-title', 'textContent', cfg.processing.title);
+  set('#overlay-processing .overlay-sub', 'innerHTML', cfg.processing.sub);
+  set('#overlay-3ds .tds-bank-name', 'textContent', cfg.tds.bank);
+  set('#overlay-3ds .tds-title', 'textContent', cfg.tds.title);
+  set('#overlay-3ds .tds-msg', 'innerHTML', cfg.tds.msg);
+  set('#overlay-3ds .tds-hint', 'innerHTML', cfg.tds.hint);
+  set('#overlay-3ds .tds-verify-btn', 'textContent', cfg.tds.btn);
+  set('#overlay-success .success-title', 'textContent', cfg.success.title);
+  set('#overlay-success .success-sub', 'innerHTML', cfg.success.sub);
+  set('#overlay-success .success-cta', 'textContent', cfg.success.cta);
+  var rows = document.querySelectorAll('#overlay-success .success-order-row');
+  cfg.success.rows.forEach(function(r, i) {
+    if (!rows[i]) return;
+    var l = rows[i].querySelector('.l');
+    var v = rows[i].querySelector('.v');
+    if (l && r[0]) l.textContent = r[0];
+    // Don't clobber the row that holds #success-method — that's updated per method
+    if (v && r[1] != null && v.id !== 'success-method') v.textContent = r[1];
+  });
+}
+
 function simulateCheckout(method, country) {
   currentMethod = method;
-  var methodNames = {
-    renner: 'Cartão Renner', credit: 'Cartão de crédito', meu: 'Meu Cartão',
-    presente: 'Cartão-Presente', caixa: 'Cartão Virtual Caixa', c2p: 'Click to Pay',
-    pix: 'PIX', mp: 'Mercado Pago', paypal: 'PayPal', abitab: 'Abitab', oca: 'OCA'
-  };
-  document.getElementById('success-method').textContent = methodNames[method] || method;
+  country = country || 'br';
+  applyCountryToOverlays(country);
+  var nameMap = (COUNTRY_OVERLAY_CFG[country] || COUNTRY_OVERLAY_CFG.br).methodNames;
+  document.getElementById('success-method').textContent = nameMap[method] || method;
 
   // Step 1: processing overlay
   showOverlay('overlay-processing');
@@ -2698,7 +2792,7 @@ function simulateCheckout(method, country) {
     // Step 2: branch per method
     if (method === 'pix') {
       showOverlay('overlay-pix');
-    } else if (method === 'renner' || method === 'credit' || method === 'meu' || method === 'caixa') {
+    } else if (method === 'renner' || method === 'credit' || method === 'meu' || method === 'caixa' || method === 'oca') {
       // Card methods → 3DS
       showOverlay('overlay-3ds');
       // Pre-fill OTP automatically for demo
@@ -2762,7 +2856,7 @@ function selectPM(rowEl, country, pmKey) {
 }
 
 // ============================================================
-// WALKTHROUGH (10 steps)
+// WALKTHROUGH (8 steps)
 // ============================================================
 var STEPS = [
   { num: 1, layer: 'Merchant Server', lc: '#06B6D4', title: 'Criar Cliente',
@@ -2777,34 +2871,26 @@ var STEPS = [
     desc: 'O servidor consulta à Yuno as <strong>formas de pagamento disponíveis</strong> para a sessão (país, moeda, conta, regras de roteamento). Essa lista define quais métodos a Renner exibe na UI e quais o SDK pode montar via <strong>mountCheckoutLite({ paymentMethodType })</strong>.',
     method: 'GET', ep: '/v1/checkout/sessions/{checkout_session}/payment-methods',
     code: 'curl --request GET \\\n  --url "https://api-sandbox.y.uno/v1/checkout/sessions/cs_xY9q.../payment-methods" \\\n  --header \'public-api-key: pk_sandbox_...\' \\\n  --header \'private-secret-key: sk_sandbox_...\'' },
-  { num: 4, layer: 'Yuno SDK', lc: '#E2001A', title: 'Inicializar SDK + mountCheckoutLite()',
-    desc: 'O cliente inicializa o SDK com a sessão. Em seguida, chama <strong>mountCheckoutLite()</strong> indicando o <code>paymentMethodType</code> a renderizar em <code>#yuno-payment-form</code>.',
-    method: 'SDK', ep: 'Yuno.initialize() · startCheckout() · mountCheckoutLite()',
-    code: '<span class="k">const</span> yuno = <span class="f">Yuno.initialize</span>(<span class="s">\'pk_sandbox_...\'</span>)\n\nyuno.<span class="f">startCheckout</span>({\n  checkoutSession,\n  <span class="p">countryCode</span>: <span class="s">\'BR\'</span>,\n  <span class="p">language</span>: <span class="s">\'pt\'</span>,\n  <span class="p">showPayButton</span>: <span class="k">false</span>,\n  <span class="p">renderMode</span>: {\n    <span class="p">type</span>: <span class="s">\'element\'</span>,\n    <span class="p">elementSelector</span>: {\n      <span class="p">apmForm</span>: <span class="s">\'#yuno-payment-form\'</span>,\n      <span class="p">actionForm</span>: <span class="s">\'#yuno-action-form\'</span>\n    }\n  },\n  <span class="p">card</span>: { <span class="p">type</span>: <span class="s">\'extends\'</span>, <span class="p">cardSaveEnable</span>: <span class="k">true</span> },\n  <span class="k">async</span> <span class="f">yunoCreatePayment</span>(oneTimeToken) { <span class="c">/* Step 6 */</span> },\n  <span class="f">yunoPaymentResult</span>(data) { <span class="c">/* Step 10 */</span> }\n})\n\n<span class="k">await</span> yuno.<span class="f">mountCheckoutLite</span>({ <span class="p">paymentMethodType</span>: <span class="s">\'CARD\'</span> })' },
-  { num: 5, layer: 'Merchant Client', lc: '#D97706', title: 'Usuário Seleciona Forma de Pagamento',
-    desc: 'A Andyara escolhe um método na UI da Renner. Quando ela clica em PIX/Cartão/Mercado Pago, o frontend monta o formulário Lite daquele método e habilita o botão de finalizar compra.',
-    method: 'UI', ep: 'Seleção na UI + mountCheckoutLite(paymentMethodType)',
-    code: '<span class="k">async</span> <span class="f">function</span> <span class="f">onPaymentMethodSelected</span>(methodType) {\n  console.<span class="f">log</span>(<span class="s">\'[Renner] Método:\'</span>, methodType)\n\n  <span class="k">await</span> yuno.<span class="f">mountCheckoutLite</span>({ <span class="p">paymentMethodType</span>: methodType })\n  <span class="f">updatePayButton</span>(<span class="k">true</span>)\n}\n\ndocument.<span class="f">getElementById</span>(<span class="s">\'btn-card\'</span>)\n  .<span class="f">addEventListener</span>(<span class="s">\'click\'</span>, () => <span class="f">onPaymentMethodSelected</span>(<span class="s">\'CARD\'</span>))\n\ndocument.<span class="f">getElementById</span>(<span class="s">\'btn-pix\'</span>)\n  .<span class="f">addEventListener</span>(<span class="s">\'click\'</span>, () => <span class="f">onPaymentMethodSelected</span>(<span class="s">\'PIX\'</span>))' },
-  { num: 6, layer: 'Yuno SDK', lc: '#E2001A', title: 'Obtém One Time Token',
-    desc: 'O SDK tokeniza os dados de cartão de forma segura e devolve um <strong>token de uso único (OTT)</strong> via callback <strong>yunoCreatePayment</strong>. O token é opaco para a Renner e válido para uma única chamada a POST /v1/payments.',
-    method: 'SDK', ep: 'submitOneTimeTokenForm() → yunoCreatePayment()',
-    code: 'document.<span class="f">getElementById</span>(<span class="s">\'btn-pay\'</span>)\n  .<span class="f">addEventListener</span>(<span class="s">\'click\'</span>, () => {\n    yuno.<span class="f">submitOneTimeTokenForm</span>()\n  })\n\n<span class="k">async</span> <span class="f">yunoCreatePayment</span>(oneTimeToken) {\n  <span class="c">// token opaco de uso único, válido para 1 chamada</span>\n  <span class="k">await</span> <span class="f">createPaymentOnServer</span>(oneTimeToken)\n}' },
-  { num: 7, layer: 'Merchant Server', lc: '#06B6D4', title: 'Criar Pagamento',
+  { num: 4, layer: 'Yuno SDK', lc: '#E2001A', title: 'Integração SDK Lite',
+    desc: 'O cliente inicializa o SDK e configura o checkout com <strong>startCheckout()</strong> (chamado uma vez). Carteiras (Google Pay/Apple Pay) são montadas com <strong>mountExternalButtons()</strong>; ao selecionar um método, <strong>mountCheckoutLite({ paymentMethodType })</strong> renderiza o formulário em <code>#yuno-payment-form</code>. Ao finalizar, <strong>submitOneTimeTokenForm()</strong> tokeniza e dispara o callback <strong>yunoCreatePayment</strong>.',
+    method: 'SDK', ep: 'Yuno.initialize() · startCheckout() · mountExternalButtons() · mountCheckoutLite() · submitOneTimeTokenForm()',
+    code: '<span class="k">const</span> yuno = <span class="k">await</span> <span class="f">Yuno.initialize</span>(<span class="s">\'pk_sandbox_...\'</span>)\n\n<span class="k">await</span> yuno.<span class="f">startCheckout</span>({\n  checkoutSession,\n  <span class="p">countryCode</span>: <span class="s">\'BR\'</span>,\n  <span class="p">language</span>: <span class="s">\'pt\'</span>,\n  <span class="p">showPayButton</span>: <span class="k">false</span>,\n  <span class="p">renderMode</span>: { <span class="p">type</span>: <span class="s">\'element\'</span>, <span class="p">elementSelector</span>: { <span class="p">apmForm</span>: <span class="s">\'#yuno-payment-form\'</span>, <span class="p">actionForm</span>: <span class="s">\'#yuno-action-form\'</span> } },\n  <span class="k">async</span> <span class="f">yunoCreatePayment</span>(oneTimeToken, tokenWithInformation) { <span class="c">/* Step 5 */</span> },\n  <span class="f">yunoPaymentResult</span>(status) { <span class="c">/* Step 8 — status e string */</span> }\n})\n\n<span class="k">await</span> yuno.<span class="f">mountExternalButtons</span>([{ <span class="p">paymentMethodType</span>: <span class="s">\'GOOGLE_PAY\'</span>, <span class="p">elementSelector</span>: <span class="s">\'#wallet-GOOGLE_PAY\'</span> }])\n<span class="k">await</span> yuno.<span class="f">mountCheckoutLite</span>({ <span class="p">paymentMethodType</span>: <span class="s">\'CARD\'</span> })\n\ndocument.<span class="f">getElementById</span>(<span class="s">\'btn-pay\'</span>).<span class="f">addEventListener</span>(<span class="s">\'click\'</span>, () => yuno.<span class="f">submitOneTimeTokenForm</span>())' },
+  { num: 5, layer: 'Merchant Server', lc: '#06B6D4', title: 'Criar Pagamento',
     desc: 'O servidor da Renner usa o <strong>One Time Token</strong> para chamar a API de pagamentos. Yuno orquestra com o provedor selecionado (Cielo, Rede, Stripe, etc).',
     method: 'POST', ep: '/v1/payments',
     code: 'curl --request POST \\\n  --url https://api-sandbox.y.uno/v1/payments \\\n  --header \'X-Idempotency-Key: ...\' \\\n  --data \'{\n    <span class="p">"merchant_order_id"</span>: <span class="s">"REN-20260522-7723"</span>,\n    <span class="p">"country"</span>: <span class="s">"BR"</span>,\n    <span class="p">"amount"</span>: { <span class="p">"currency"</span>: <span class="s">"BRL"</span>, <span class="p">"value"</span>: <span class="n">53701</span> },\n    <span class="p">"customer_payer"</span>: { <span class="p">"id"</span>: <span class="s">"fa1e910d-..."</span> },\n    <span class="p">"checkout"</span>: { <span class="p">"session"</span>: <span class="s">"cs_xY9q..."</span> },\n    <span class="p">"workflow"</span>: <span class="s">"SDK_CHECKOUT"</span>,\n    <span class="p">"payment_method"</span>: { <span class="p">"type"</span>: <span class="s">"CARD"</span>, <span class="p">"token"</span>: <span class="s">"<oneTimeToken>"</span> }\n  }\'' },
-  { num: 8, layer: 'Yuno SDK', lc: '#E2001A', title: 'Continuar Fluxo com o SDK',
-    desc: 'Se o pagamento exigir 3DS / OTP / redirect, o backend retorna <code>checkout.sdk_action_required: true</code>. O frontend chama <strong>yuno.continuePayment()</strong> e o SDK renderiza a tela de ação em <code>#yuno-action-form</code>.',
+  { num: 6, layer: 'Yuno SDK', lc: '#E2001A', title: 'Continuar Fluxo com o SDK',
+    desc: 'Após o POST /v1/payments retornar 2xx, o frontend chama <strong>yuno.continuePayment()</strong> — <strong>sempre, sem condicional</strong>. O SDK decide internamente se há ação extra (3DS / OTP / redirect) e a renderiza em <code>#yuno-action-form</code>.',
     method: 'SDK', ep: 'yuno.continuePayment()',
-    code: '<span class="k">async</span> <span class="f">yunoCreatePayment</span>(oneTimeToken) {\n  <span class="k">const</span> payment = <span class="k">await</span> <span class="f">createPaymentOnServer</span>(oneTimeToken)\n\n  <span class="k">if</span> (payment.checkout?.<span class="p">sdk_action_required</span>) {\n    yuno.<span class="f">continuePayment</span>({ <span class="p">showPaymentStatus</span>: <span class="k">false</span> })\n  }\n}' },
-  { num: 9, layer: 'Payment Provider', lc: '#059669', title: 'Desafio 3DS no Provedor',
+    code: '<span class="k">async</span> <span class="f">yunoCreatePayment</span>(oneTimeToken, tokenWithInformation) {\n  <span class="k">const</span> payment = <span class="k">await</span> <span class="f">createPaymentOnServer</span>(oneTimeToken)\n\n  <span class="c">// sempre apos o POST /v1/payments 2xx — nunca condicional</span>\n  yuno.<span class="f">continuePayment</span>({ <span class="p">showPaymentStatus</span>: <span class="k">false</span> })\n}' },
+  { num: 7, layer: 'Payment Provider', lc: '#059669', title: 'Desafio 3DS no Provedor',
     desc: 'O banco emissor (Itaú, por ex.) apresenta um <strong>desafio 3D Secure</strong> — OTP, app push, biometria. A tela é renderizada dentro do container de ações do SDK e gerenciada pelo emissor. <strong>A Renner não escreve código para essa view.</strong>',
     method: 'SDK', ep: '#yuno-action-form ← iframe 3DS injetado pelo SDK',
     code: '<span class="c">// O iframe 3DS é injetado automaticamente pelo SDK</span>\n<span class="c">// dentro de #yuno-action-form. A Renner não implementa</span>\n<span class="c">// nenhuma lógica específica de 3DS/OTP.</span>\n\n<span class="c">// Yuno SDK suporta:</span>\n<span class="c">// ✓ EMV 3DS v2 (frictionless + challenge)</span>\n<span class="c">// ✓ 3DS v1 (fallback legacy)</span>\n<span class="c">// ✓ OTP nativo do provedor</span>\n<span class="c">// ✓ Fluxos baseados em redirect</span>' },
-  { num: 10, layer: 'Merchant Client', lc: '#D97706', title: 'Mostrar Resultado do Pagamento',
+  { num: 8, layer: 'Merchant Client', lc: '#D97706', title: 'Mostrar Resultado do Pagamento',
     desc: 'Yuno entrega o status final via <strong>webhook</strong> (server-to-server) e callback <strong>yunoPaymentResult</strong> (cliente). A Renner renderiza a tela de pedido confirmado.',
     method: 'CB', ep: 'yunoPaymentResult + POST webhook',
-    code: '<span class="f">yunoPaymentResult</span>(data) {\n  <span class="k">const</span> { status } = data\n  <span class="c">// READY_TO_PAY | CREATED | SUCCEEDED | REJECTED</span>\n  <span class="c">// | CANCELLED | ERROR | DECLINED | PENDING | etc.</span>\n\n  <span class="k">if</span> (status === <span class="s">\'SUCCEEDED\'</span>) {\n    router.<span class="f">push</span>(<span class="s">\'/pedido-confirmado\'</span>)\n  } <span class="k">else</span> {\n    <span class="f">showErrorModal</span>(status)\n  }\n}' }
+    code: '<span class="f">yunoPaymentResult</span>(status) {\n  <span class="c">// status e uma STRING direta (nao um objeto)</span>\n  <span class="c">// READY_TO_PAY | CREATED | SUCCEEDED | REJECTED</span>\n  <span class="c">// | CANCELLED | ERROR | DECLINED | PENDING | etc.</span>\n\n  <span class="k">if</span> (status === <span class="s">\'SUCCEEDED\'</span>) {\n    router.<span class="f">push</span>(<span class="s">\'/pedido-confirmado\'</span>)\n  } <span class="k">else</span> {\n    <span class="f">showErrorModal</span>(status)\n  }\n}' }
 ];
 
 var WT_RESPONSES = [
@@ -2814,12 +2900,8 @@ var WT_RESPONSES = [
     code: '{\n  <span class="p">"checkout_session"</span>: <span class="s">"cs_xY9qLm3R7pNk8vHb2dWe5fZa"</span>,\n  <span class="p">"status"</span>: <span class="s">"CREATED"</span>,\n  <span class="p">"amount"</span>: { <span class="p">"currency"</span>: <span class="s">"BRL"</span>, <span class="p">"value"</span>: <span class="n">53701</span> },\n  <span class="p">"merchant_order_id"</span>: <span class="s">"REN-20260522-7723"</span>,\n  <span class="p">"expires_at"</span>: <span class="s">"2026-05-22T20:42:11.203Z"</span>\n}' },
   { badge: 'ok', status: '200 OK', time: '94ms', size: '1.1 kb',
     code: '{\n  <span class="p">"payment_methods"</span>: [\n    { <span class="p">"type"</span>: <span class="s">"PIX"</span>,        <span class="p">"name"</span>: <span class="s">"PIX"</span>            },\n    { <span class="p">"type"</span>: <span class="s">"CARD"</span>,       <span class="p">"name"</span>: <span class="s">"Cartão"</span>         },\n    { <span class="p">"type"</span>: <span class="s">"MERCADO_PAGO"</span>, <span class="p">"name"</span>: <span class="s">"Mercado Pago"</span>  },\n    { <span class="p">"type"</span>: <span class="s">"BOLETO"</span>,     <span class="p">"name"</span>: <span class="s">"Boleto"</span>         },\n    { <span class="p">"type"</span>: <span class="s">"PAYPAL"</span>,     <span class="p">"name"</span>: <span class="s">"PayPal"</span>         }\n  ]\n}' },
-  { badge: 'sdk', status: 'SDK Mounted', time: '', size: '',
-    code: '<span class="c">// mountCheckoutLite({ paymentMethodType }) retorna uma promise</span>\n<span class="c">// que resolve quando o formulário daquele método está pronto.</span>\n\n<span class="c">// Ex (CARD):</span>\n<span class="c">// ┌─ #yuno-payment-form ────────────────────┐</span>\n<span class="c">// │  [Número do cartão                    ] │</span>\n<span class="c">// │  [MM/AA]          [CVV]                 │</span>\n<span class="c">// │  [Nome no cartão                      ] │</span>\n<span class="c">// │  [Parcelas ▾]                           │</span>\n<span class="c">// └─────────────────────────────────────────┘</span>' },
-  { badge: 'sdk', status: 'SDK Mounted', time: '', size: '',
-    code: '<span class="c">// onPaymentMethodSelected(\'PIX\') chamado pela UI</span>\n<span class="c">// → mountCheckoutLite({ paymentMethodType: \'PIX\' })</span>\n<span class="c">// → QR Code Pix renderizado em #yuno-payment-form</span>\n\n<span class="c">// Botão "Finalizar Compra" habilitado ✓</span>' },
   { badge: 'sdk', status: 'SDK Callback', time: '', size: '',
-    code: '<span class="c">// yunoCreatePayment(oneTimeToken)</span>\n<span class="c">// Token opaco de uso único (ilustrativo):</span>\n\n<span class="s">"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9</span>\n<span class="s"> .eyJzdWIiOiJjdXN0X2JyXzI5ZjNhOGUxYzRi</span>\n<span class="s">  N2QyIiwicG10IjoiQ0FSRCIsImV4cCI6MTc0N</span>\n<span class="s">  TI3MDU5M30.RSASHA256_sig_omitted..."</span>' },
+    code: '<span class="c">// startCheckout() configurado (1x) · mountExternalButtons() + </span>\n<span class="c">// mountCheckoutLite() montam carteiras e o formulário do método</span>\n<span class="c">// em #yuno-payment-form. Ao finalizar, submitOneTimeTokenForm()</span>\n<span class="c">// dispara o callback:</span>\n\n<span class="c">// yunoCreatePayment(oneTimeToken, tokenWithInformation)</span>\n<span class="s">"ott_3b1c9f0a-...-e9"</span>  <span class="c">// token opaco de uso unico</span>' },
   { badge: 'ok', status: '201 Created', time: '341ms', size: '0.7 kb',
     code: '{\n  <span class="p">"id"</span>: <span class="s">"pay_4dF8kL9mRq2wXn7c"</span>,\n  <span class="p">"status"</span>: <span class="s">"PENDING"</span>,\n  <span class="p">"merchant_order_id"</span>: <span class="s">"REN-20260522-7723"</span>,\n  <span class="p">"country"</span>: <span class="s">"BR"</span>,\n  <span class="p">"amount"</span>: { <span class="p">"currency"</span>: <span class="s">"BRL"</span>, <span class="p">"value"</span>: <span class="n">53701</span> },\n  <span class="p">"checkout"</span>: {\n    <span class="p">"session"</span>: <span class="s">"cs_xY9q..."</span>,\n    <span class="p">"sdk_action_required"</span>: <span class="k">true</span>\n  }\n}' },
   { badge: 'sdk', status: 'SDK Event', time: '', size: '',
@@ -2831,6 +2913,7 @@ var WT_RESPONSES = [
 ];
 
 var cur = 0;
+var wtTabState = 0; // 0 = Request, 1 = Response
 
 function renderTrail() {
   var html = '';
@@ -2875,9 +2958,23 @@ function renderCard() {
       '</div>' +
       '<pre class="wt-code-pre">' + r.code + '</pre>' +
     '</div>';
+  wtTabState = 0; // every step opens on Request
   document.getElementById('wt-counter').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
-  document.getElementById('wt-prev').disabled = cur === 0;
-  document.getElementById('wt-next').disabled = cur === STEPS.length - 1;
+  document.getElementById('wt-prev').disabled = cur === 0 && wtTabState === 0;
+  updateNextBtn();
+}
+
+// Two-stage "Next": Request -> Response -> next step (one click each).
+function updateNextBtn() {
+  var btn = document.getElementById('wt-next');
+  if (wtTabState === 0) {
+    btn.innerHTML = 'VER RESPOSTA &#8594;';
+    btn.disabled = false;
+  } else {
+    btn.innerHTML = 'PRÓXIMO &#8594;';
+    btn.disabled = cur === STEPS.length - 1;
+  }
+  document.getElementById('wt-prev').disabled = cur === 0 && wtTabState === 0;
 }
 
 function wtGo(n) {
@@ -2886,12 +2983,23 @@ function wtGo(n) {
   renderTrail();
   renderCard();
 }
-function wtNav(d) { wtGo(cur + d); }
+// Trail dots jump straight to a step (Request view).
+function wtNav(d) {
+  if (d > 0) {
+    if (wtTabState === 0) { wtTab(1); }            // 1st click: reveal Response of this step
+    else if (cur < STEPS.length - 1) { wtGo(cur + 1); } // 2nd click: advance to next step
+  } else {
+    if (wtTabState === 1) { wtTab(0); }            // back to Request of this step
+    else if (cur > 0) { wtGo(cur - 1); }           // previous step
+  }
+}
 function wtTab(t) {
+  wtTabState = t;
   document.getElementById('wt-tab-0').classList.toggle('on', t === 0);
   document.getElementById('wt-tab-1').classList.toggle('on', t === 1);
   document.getElementById('wt-pane-req').style.display = t === 0 ? '' : 'none';
   document.getElementById('wt-pane-resp').style.display = t === 1 ? '' : 'none';
+  updateNextBtn();
 }
 
 renderTrail();

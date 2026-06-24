@@ -187,7 +187,7 @@ Since 3 phones side-by-side don't translate to web (each viewport is too wide), 
 **Option A — Single-viewport storytelling (Recommended):**
 - One large Renner-styled checkout page showing the BR flow (~85% of viewport)
 - Yuno SDK Lite payment form embedded INSIDE the existing "PAGAMENTO" step of the chevron header
-- Below the checkout: the same walkthrough section (10-step) from the Cinépolis template, restyled for light theme
+- Below the checkout: the same walkthrough section (8-step) from the Cinépolis template, restyled for light theme
 
 **Option B — 3 tabs at top:**
 - Tabs: Brasil | Argentina | Colombia (switching the entire viewport content)

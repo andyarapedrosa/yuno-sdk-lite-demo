@@ -1,5 +1,5 @@
 {
-  "_comment": "Country presets used to instantiate per-phone variants. Skill picks 3 (or N) countries, looks them up here for defaults, then lets user override.",
+  "_comment": "Country presets used to instantiate per-country/per-phone variants. The skill picks N countries, looks them up here for defaults (methods, currency, amount, issuer, 3DS challenge variant, default_document_type, phone_country_code, language_default), then lets the user override. default_document_type drives the customer document field per country (CPF/DNI/CC/CI/NIF/CURP/PAN; null = market does not require a document). language_default is the demo-facing language unless overridden. test_customer is an illustrative, country-appropriate default for the walkthrough request bodies (realistic name + locally-formatted document; null document where the market needs none). These are fake test values, never real PII. To support a country not listed here, add a preset following the same shape — do not hardcode country-specific values in the templates.",
   "_3ds_variants": {
     "ISSUER_3DS": "White bank screen + OTP 6-digit. Card-issuer 3DS challenge (e.g., BBVA, Banco do Brasil).",
     "UPI_PIN": "Dark UPI PIN pad with merchant amount card (India).",
@@ -10,6 +10,9 @@
     "MX": {
       "name": "México",
       "flag": "🇲🇽",
+      "default_document_type": "CURP",
+      "phone_country_code": "52",
+      "test_customer": { "first_name": "Sofía", "last_name": "Hernández", "email": "sofia.hernandez@example.mx", "document_number": "HEGS900514MDFRRF09", "phone_national": "5555550182" },
       "language_default": "es",
       "currency": "MXN",
       "amount_example_cents": 44800,
@@ -29,6 +32,9 @@
     "IN": {
       "name": "India",
       "flag": "🇮🇳",
+      "default_document_type": "PAN",
+      "phone_country_code": "91",
+      "test_customer": { "first_name": "Aarav", "last_name": "Sharma", "email": "aarav.sharma@example.in", "document_number": "ABCDE1234F", "phone_national": "9810050182" },
       "language_default": "en",
       "currency": "INR",
       "amount_example_cents": 89900,
@@ -45,6 +51,9 @@
     "ES": {
       "name": "España",
       "flag": "🇪🇸",
+      "default_document_type": "NIF",
+      "phone_country_code": "34",
+      "test_customer": { "first_name": "Lucía", "last_name": "García", "email": "lucia.garcia@example.es", "document_number": "12345678Z", "phone_national": "612345678" },
       "language_default": "es",
       "currency": "EUR",
       "amount_example_cents": 4250,
@@ -61,10 +70,13 @@
     "BR": {
       "name": "Brasil",
       "flag": "🇧🇷",
+      "default_document_type": "CPF",
+      "phone_country_code": "55",
+      "test_customer": { "first_name": "Bruno", "last_name": "Oliveira", "email": "bruno.oliveira@yunotest.com", "document_number": "71452516715", "phone_national": "11930680044" },
       "language_default": "pt",
       "currency": "BRL",
-      "amount_example_cents": 5990,
-      "amount_display": "R$ 59,90",
+      "amount_example_cents": 53701,
+      "amount_display": "R$ 537,01",
       "default_methods": ["GOOGLE_PAY","PIX","CARD","MERCADO_PAGO","BOLETO","PAYPAL"],
       "challenge_variant": "ISSUER_3DS",
       "issuer": { "name": "Itaú", "color": "#EC7000" },
@@ -77,6 +89,9 @@
     "CO": {
       "name": "Colombia",
       "flag": "🇨🇴",
+      "default_document_type": "CC",
+      "phone_country_code": "57",
+      "test_customer": { "first_name": "Mariana", "last_name": "Rodríguez", "email": "mariana.rodriguez@example.co", "document_number": "1012345678", "phone_national": "3001234567" },
       "language_default": "es",
       "currency": "COP",
       "amount_example_cents": 8500000,
@@ -93,10 +108,13 @@
     "AR": {
       "name": "Argentina",
       "flag": "🇦🇷",
+      "default_document_type": "DNI",
+      "phone_country_code": "54",
+      "test_customer": { "first_name": "Mateo", "last_name": "Fernández", "email": "mateo.fernandez@example.ar", "document_number": "30123456", "phone_national": "1123456789" },
       "language_default": "es",
       "currency": "ARS",
-      "amount_example_cents": 1500000,
-      "amount_display": "ARS 15.000",
+      "amount_example_cents": 8990000,
+      "amount_display": "ARS 89.900",
       "default_methods": ["CARD","MERCADO_PAGO","PAYPAL"],
       "challenge_variant": "ISSUER_3DS",
       "issuer": { "name": "Galicia", "color": "#FF6900" },
@@ -109,6 +127,9 @@
     "PE": {
       "name": "Perú",
       "flag": "🇵🇪",
+      "default_document_type": "DNI",
+      "phone_country_code": "51",
+      "test_customer": { "first_name": "Valentina", "last_name": "Quispe", "email": "valentina.quispe@example.pe", "document_number": "70123456", "phone_national": "987654321" },
       "language_default": "es",
       "currency": "PEN",
       "amount_example_cents": 13900,
@@ -125,6 +146,9 @@
     "UY": {
       "name": "Uruguay",
       "flag": "🇺🇾",
+      "default_document_type": "CI",
+      "phone_country_code": "598",
+      "test_customer": { "first_name": "Joaquín", "last_name": "Píriz", "email": "joaquin.piriz@example.uy", "document_number": "12345678", "phone_national": "99123456" },
       "language_default": "es",
       "currency": "UYU",
       "amount_example_cents": 2150000,
@@ -141,6 +165,9 @@
     "US": {
       "name": "United States",
       "flag": "🇺🇸",
+      "default_document_type": null,
+      "phone_country_code": "1",
+      "test_customer": { "first_name": "Alex", "last_name": "Morgan", "email": "alex.morgan@example.com", "document_number": null, "phone_national": "4155550199" },
       "language_default": "en",
       "currency": "USD",
       "amount_example_cents": 2999,
